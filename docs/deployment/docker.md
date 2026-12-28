@@ -36,9 +36,15 @@ Verify the public `/pcp/0.5/healthz` and a read grant through the proxy. Preserv
 
 ## Railway
 
-The [Railway template](https://railway.com/deploy/pirate-context-protocol) builds this repository's Dockerfile, stores `/data` on a volume and sets `PCP_PUBLIC_ORIGIN` to the generated HTTPS domain.
+The [community-maintained Railway template](https://railway.com/deploy/pirate-context-protocol) builds this repository's Dockerfile from `main`, mounts a persistent volume at `/data` and sets `PCP_PUBLIC_ORIGIN` to the generated HTTPS origin. Review the template's start command and variables before deploying. It starts as root to prepare the volume, then runs PCP as UID 1000.
 
-After the deployment, copy `PCP_ADMIN_PASSWORD` from the service variables, open `/pcp/admin` on that domain and sign in as `admin`. The variable only sets the password on first start. Use `pcp admin reset-password` to change it later. If you add a custom domain, set `PCP_PUBLIC_ORIGIN` to its exact HTTPS origin before issuing links.
+After deployment, copy `PCP_ADMIN_PASSWORD` from the service variables. Open `/pcp/admin` on the generated domain and sign in as `admin`. If you use a custom domain, set `PCP_PUBLIC_ORIGIN` to its exact HTTPS origin before issuing links.
+
+The template uses `PCP_ADMIN_PASSWORD` only on first start. To change the password, open the service shell with `railway ssh` and run the command below. It runs the reset as UID 1000 and revokes existing admin sessions.
+
+```sh
+setpriv --reuid=1000 --regid=1000 --clear-groups pcp admin reset-password
+```
 
 ## Connecting external services
 
