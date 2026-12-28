@@ -34,6 +34,12 @@ Build the image specified in [the deployment file](../../deploy/caddy/compose.ya
 
 Verify the public `/pcp/0.5/healthz` and a read grant through the proxy. Preserve the raw path and original origin. Keep grant paths, handover tokens and user text out of proxy logs. An optional [owner account](owner.md) enables the human interface under `/pcp/admin`.
 
+## Railway
+
+The [Railway template](https://railway.com/deploy/pirate-context-protocol) builds this repository's Dockerfile, stores `/data` on a volume and sets `PCP_PUBLIC_ORIGIN` to the generated HTTPS domain.
+
+After the deployment, copy `PCP_ADMIN_PASSWORD` from the service variables, open `/pcp/admin` on that domain and sign in as `admin`. The variable only sets the password on first start. Use `pcp admin reset-password` to change it later. If you add a custom domain, set `PCP_PUBLIC_ORIGIN` to its exact HTTPS origin before issuing links.
+
 ## Connecting external services
 
 The Caddy template keeps the reverse proxy on the private network and adds a separate outbound network for API reads. No additional host ports are published. To connect an internal HTTP service, attach the service on a network reachable by the node and set `PCP_ANYTHING_ORIGINS` to its exact origin, such as `http://inventory:8080`. Public HTTPS endpoints need no such setting. See the [JSON adapter guide](../applications/anything.md).

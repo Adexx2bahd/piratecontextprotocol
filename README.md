@@ -46,6 +46,10 @@ Open https://pcp.cx/try and set up a PCP server on localhost.
 Verify that it works and show me how to access it.
 ```
 
+To host a server with an HTTPS address and the owner dashboard, deploy the [Railway template](docs/deployment/docker.md#railway).
+
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/pirate-context-protocol)
+
 [Installation guide](https://pcp.cx/try#install) · [Docker](docs/deployment/docker.md) · [Server source](https://pcp.cx/try/pcp_server-0.5.10.tar.gz) · [Temporary workspace source](https://pcp.cx/try/pcp-temporary-workspace.zip)
 
 <details>
