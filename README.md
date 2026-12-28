@@ -18,7 +18,7 @@
   </picture></a>
   <a href="https://trendoday.com/hacker-news/show/weekly/2026/12/24?entry=51012583#entry-51012583"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://trendoday.com/badge/hacker-news/story/51012583-show-hn-give-any-web-llm-read-write-access-to-your-stuff.svg?v=rank-history-4&amp;source=hn-show-week&amp;date=2026-12-24&amp;theme=dark" />
-    <img src="https://trendoday.com/badge/hacker-news/story/51012583-show-hn-give-any-web-llm-read-write-access-to-your-stuff.svg?v=rank-history-4&amp;source=hn-show-week&amp;date=2026-12-24" width="205" alt="Trendoday · #8 Show HN Weekly on Dec 24, 2026">
+    <img src="https://trendoday.com/badge/hacker-news/story/51012583-show-hn-give-any-web-llm-read-write-access-to-your-stuff.svg?v=rank-history-4&amp;source=hn-show-week&amp;date=2026-12-24" width="205" alt="Trendoday · #7 Show HN Weekly on Dec 24, 2026">
   </picture></a>
   <br>
   <a href="https://trendar.org/repo/thom-heinrich/piratecontextprotocol"><img src="assets/PCP-Trendar.png" width="222" alt="Trendar · #1 for new AI Agents repositories on Dec 24, 2026"></a>
