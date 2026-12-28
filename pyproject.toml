@@ -61,6 +61,7 @@ include = [
 include = [
     "/README.md", "/LICENSE", "/CHANGELOG.md", "/CONTRIBUTING.md", "/SECURITY.md",
     "/pyproject.toml", "/Dockerfile", "/compose.yaml", "/.dockerignore", "/.gitignore", "/.gitattributes",
+    "/assets/Freebotter-README.jpg", "/assets/Freebotter-GitHub-Evergreen.png",
     "/assets/PCP-README-Banner.png", "/assets/PCP-Dashboard.png", "/assets/PCP-API-Section.png",
     "/assets/PCP-Architecture.svg", "/assets/PCP-Architecture-mobile.svg",
     "/assets/PCP-HackerGit.png", "/assets/PCP-HackerGit-dark.png", "/assets/PCP-Trendar.png",

@@ -1,17 +1,11 @@
-[![Pirate Context Protocol — As long as the internet works, PCP works. (Somehow.)](assets/PCP-README-Banner.png)](https://pcp.cx/)
-
-<h1 align="center">All you need is a link to connect any internet-enabled LLM to anything you control.</h1>
-
 <p align="center">
-  <a href="https://pcp.cx/"><img src="assets/website.svg" alt="Visit pcp.cx"></a>
-  <a href="https://pcp.cx/try"><img src="assets/quickstart.svg" alt="Run a PCP server"></a>
-  <a href="https://pcp.cx/try/spec.html"><img src="assets/specification.svg" alt="Read the specification"></a>
-  <a href="#contributing"><img src="assets/contribute.svg" alt="Contribute"></a>
+  <a href="https://freebotter.com/">
+    <picture>
+      <source media="(max-width: 600px)" srcset="assets/Freebotter-GitHub-Evergreen.png">
+      <img src="assets/Freebotter-README.jpg" width="100%" alt="Freebotter — Give your chatbot features others pay for. For free.">
+    </picture>
+  </a>
 </p>
-
-**Pirate Context Protocol (PCP)** is an open protocol that lets AI agents use applications through ordinary HTTPS links. You decide what each link lets an agent read or change. The first page shows the available data and actions.
-
-The agent needs a browser or web tool that can open the link. Its permissions determine which follow-up requests it can make.
 
 <p align="center">
   <a href="https://news.ycombinator.com/item?id=51012583"><picture>
@@ -32,7 +26,33 @@ The agent needs a browser or web tool that can open the link. Its permissions de
   <a href="https://gitnova.dev/en/c/ai_agents"><img src="assets/PCP-GitNova.png" width="136" alt="GitNova · #3 in AI Agents by magnitude on Dec 24, 2026"></a>
   <a href="https://upstar.dev/t/python?p=day"><img src="assets/PCP-Upstar.png" width="148" alt="Upstar · #5 in Python over 24 hours on Dec 24, 2026"></a>
   <br>
-  <sub>Rankings captured Dec 24, 2026 · <a href="https://hackergit.org/r/thom-heinrich/piratecontextprotocol">HackerGit</a> ranks GitHub projects. <a href="https://trendoday.com/hacker-news/story/51012583-show-hn-give-any-web-llm-read-write-access-to-your-stuff?source=hn-show-week&amp;date=2026-12-24">Trendoday</a> tracks the Show HN list.</sub>
+  <sub>PCP rankings captured Dec 24, 2026 · <a href="https://hackergit.org/r/thom-heinrich/piratecontextprotocol">HackerGit</a> ranks GitHub projects. <a href="https://trendoday.com/hacker-news/story/51012583-show-hn-give-any-web-llm-read-write-access-to-your-stuff?source=hn-show-week&amp;date=2026-12-24">Trendoday</a> tracks the Show HN list.</sub>
+</p>
+
+**[Freebotter](https://freebotter.com/)** is a free desktop app for macOS, Windows and Linux. Connect your chatbot to your computer with a single [Pirate Context Protocol (PCP)](#pirate-context-protocol) link.
+
+- **Screen Sharing** — Share a screen or window on supported systems.
+- **Terminal Access** — Give your chatbot scoped access to your terminal.
+- **Persistent Memory** — Carry your project notes from one AI chat to the next.
+- **Unlimited Uploads** — Save files once and share them across as many chats as you like.
+- **System Read Access** — Let your AI explore your computer to help with your work.
+
+<p align="center">
+  <strong>Freebotter sets sail on December 29th.</strong><br>
+  <a href="https://freebotter.com/#features"><strong>Explore Freebotter →</strong></a> · <a href="#quickstart">PCP quickstart</a>
+</p>
+
+# Pirate Context Protocol
+
+PCP is the open protocol behind Freebotter. You can use it to connect an AI agent to your own app, API or server through an ordinary HTTPS link. No plugin or API key is required on the chat side.
+
+The first page shows the available data and actions. Your server checks permissions on every request.
+
+<p align="center">
+  <a href="https://pcp.cx/"><img src="assets/website.svg" alt="Visit pcp.cx"></a>
+  <a href="https://pcp.cx/try"><img src="assets/quickstart.svg" alt="Run a PCP server"></a>
+  <a href="https://pcp.cx/try/spec.html"><img src="assets/specification.svg" alt="Read the specification"></a>
+  <a href="#contributing"><img src="assets/contribute.svg" alt="Contribute"></a>
 </p>
 
 ## Quickstart
