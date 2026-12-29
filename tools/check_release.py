@@ -19,6 +19,7 @@ PRIVATE = {
     "website",
     "secrets",
     "dist",
+    "kit-dist",
     "node_modules",
     "tmp-check",
     "Freebotter-Social-Kit",
@@ -68,9 +69,9 @@ def check_paths(paths):
             path.is_absolute()
             or ".." in path.parts
             or PRIVATE.intersection(path.parts)
-            or any(part.endswith(".apps") for part in path.parts)
+            or any(part.startswith(("pcp-fixture-", "ci-fixtures-", "Freebotter QA ")) for part in path.parts)
+            or any(part.endswith((".app", ".apps")) for part in path.parts)
             or path.name.startswith(".env")
-            or any(part.endswith(".app") for part in path.parts)
             or path.suffix.lower() in PRIVATE_SUFFIXES
             or path.parts[:3] in GENERATED_TAURI_DIRS
             or re.search(r"\.db(?:-|$)", path.name)

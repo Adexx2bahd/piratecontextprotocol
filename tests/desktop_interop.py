@@ -131,5 +131,5 @@ if __name__ == "__main__":
         "--version", default=json.loads((root / "desktop/src-tauri/tauri.conf.json").read_text())["version"]
     )
     args = parser.parse_args()
-    with TemporaryDirectory(dir=root / "desktop") as work:
+    with TemporaryDirectory(prefix="pcp-fixture-", dir=root / "desktop") as work:
         asyncio.run(run(args.owner.resolve(strict=True), args.version, Path(work)))

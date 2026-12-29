@@ -11,6 +11,7 @@ venv/
 .coverage.*
 htmlcov/
 dist/
+/kit-dist/
 build/
 *.whl
 *.tar.gz
@@ -71,6 +72,13 @@ secrets/
 *.app/
 /Freebotter-Social-Kit/
 /tmp-check/
+
+# Scratch directories used by native and browser tests
+/pcp-fixture-*/
+/desktop/pcp-fixture-*/
+/tests/pcp-fixture-*/
+/desktop/ci-fixtures-*/
+/desktop/Freebotter QA */
 
 # Local usage reports and collector sockets
 .pcp-counts/

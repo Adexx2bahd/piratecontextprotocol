@@ -204,7 +204,7 @@ async def main(name):
         engine = await getattr(browsers, name).launch(**opts)
         try:
             for origin in [None, relay]:
-                with tempfile.TemporaryDirectory(dir=ROOT / "desktop") as folder:
+                with tempfile.TemporaryDirectory(prefix="pcp-fixture-", dir=ROOT / "desktop") as folder:
                     work = Path(folder).resolve()
                     with (
                         patch.object(desktop_fs, "local_roots", return_value={"Home": work}),

@@ -2462,7 +2462,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--engine", choices=["chromium", "firefox", "webkit"], default="chromium")
     engine = parser.parse_args().engine
-    with tempfile.TemporaryDirectory(dir=ROOT / "desktop") as tmp, sync_playwright() as browser:
+    with (
+        tempfile.TemporaryDirectory(prefix="pcp-fixture-", dir=ROOT / "desktop") as tmp,
+        sync_playwright() as browser,
+    ):
         home = Path(tmp).resolve()
         worker = subprocess.Popen(
             [sys.executable, "-m", "pcp.desktop"],

@@ -104,7 +104,7 @@ async def exercise(owner, folder, target, minutes, write):
 
 
 async def main(owner, full):
-    with TemporaryDirectory(dir=ROOT) as temp:
+    with TemporaryDirectory(prefix="pcp-fixture-", dir=ROOT) as temp:
         async with relay() as url:
             cases = [("local", 5, False), (url, 5, True)]
             if full:

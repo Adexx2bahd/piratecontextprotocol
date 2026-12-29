@@ -47,7 +47,7 @@ def wait_for(predicate, message):
 @contextmanager
 def window_manager():
     """Wait for the private display to be managed before mapping any client."""
-    with tempfile.TemporaryDirectory(dir=Path.cwd()) as temp:
+    with tempfile.TemporaryDirectory(prefix="pcp-fixture-", dir=Path.cwd()) as temp:
         ready = Path(temp) / "ready"
         manager = subprocess.Popen(
             ["openbox", "--startup", shlex.join(["touch", str(ready)])],
