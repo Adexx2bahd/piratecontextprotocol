@@ -498,34 +498,19 @@ def test_lp03_scoped_board_access_hides_existing_delivery(tmp_path):
 
 
 def test_lp03_module_dependencies_enforced(tmp_path):
-    """Rev. 4 §25: lp.dead_drop requires lp.discovery, lp.federation, std.board and core.read."""
+    """Rev. 4 §25: lp.dead_drop requires core.read, lp.discovery, lp.federation and std.board."""
     db, ws, client = instance(tmp_path, "green")
     blue_contact = dict(workspace="blue", node="blue-1", role="primary", epoch=1)
     db.set_workspace_config(ws.id, {"lp": profile("green", contacts=[blue_contact])})
 
-    # Missing lp.discovery
-    with pytest.raises(ValueError):
-        grant(db, ws, ALL_BASIC_V05_MODULES + (lp.FEDERATION, lp.DEAD_DROP))
-    # Missing lp.federation
-    with pytest.raises(ValueError):
-        grant(db, ws, ALL_BASIC_V05_MODULES + (lp.DISCOVERY, lp.DEAD_DROP))
-    # Missing std.board (has std.note only)
-    with pytest.raises(ValueError):
-        grant(
-            db,
-            ws,
-            (
-                "core.read",
-                "core.write",
-                "core.next",
-                "nbl.batch",
-                "std.note",
-                lp.DISCOVERY,
-                lp.FEDERATION,
-                lp.DEAD_DROP,
-            ),
-        )
-    # Missing std.board (no std.* modules at all)
+    prereqs = ("core.read", lp.DISCOVERY, lp.FEDERATION, "std.board")
+
+    # 1) create_grant() enforces every prerequisite individually.
+    for missing in prereqs:
+        incomplete = tuple(m for m in DEAD_DROP_WRITE if m != missing)
+        with pytest.raises(ValueError):
+            grant(db, ws, incomplete)
+    # Missing std.board with no std.* modules at all is also rejected.
     with pytest.raises(ValueError):
         grant(
             db,
@@ -533,26 +518,42 @@ def test_lp03_module_dependencies_enforced(tmp_path):
             ("core.read", "core.write", "core.next", "nbl.batch", lp.DISCOVERY, lp.FEDERATION, lp.DEAD_DROP),
         )
 
-    # Even if a legacy/tampered DB row lacks lp.federation or std.board, drop/deliver is not advertised or runnable.
+    # 2) GrantRecord.allowed_registry() enforces the exact same prerequisites individually,
+    #    even if a legacy/tampered DB row lacks any single prerequisite.
     cap, rec = grant(db, ws, DEAD_DROP_WRITE)
     import sqlite3
 
-    for incomplete in (
-        ("core.read", "core.write", "core.next", "nbl.batch", "std.board", lp.DISCOVERY, lp.DEAD_DROP),
-        ("core.read", "core.write", "core.next", "nbl.batch", lp.DISCOVERY, lp.FEDERATION, lp.DEAD_DROP),
-    ):
+    for missing in prereqs:
+        incomplete = tuple(m for m in DEAD_DROP_WRITE if m != missing)
         with sqlite3.connect(str(db.db_path)) as conn:
             conn.execute(
                 "UPDATE grants SET modules_json=? WHERE id=?", (json.dumps(list(incomplete)), rec.id)
             )
             conn.commit()
-        assert "drop/deliver" not in client.get(cap + "/help").text
+        updated = next(g for g in db.list_grants(ws.id) if g.id == rec.id)
+        assert updated.allowed_registry().get("drop/deliver") is None
+        help_res = client.get(cap + "/help")
+        assert "drop/deliver" not in help_res.text
         res = client.get(cap + "/n/" + generate_nonce() + "/b/drop/deliver/blue:dd.19/1/Blocked")
-        assert res.status_code == 422 and "UNKNOWN_OP" in res.text
+        if missing == "core.read":
+            assert res.status_code in (403, 422)
+        else:
+            assert res.status_code == 422 and "UNKNOWN_OP" in res.text
+
+    # Separate write and batch checks remain enforced by allowed_registry().
+    for missing_write_gate in ("core.write", "nbl.batch"):
+        incomplete = tuple(m for m in DEAD_DROP_WRITE if m != missing_write_gate)
+        with sqlite3.connect(str(db.db_path)) as conn:
+            conn.execute(
+                "UPDATE grants SET modules_json=? WHERE id=?", (json.dumps(list(incomplete)), rec.id)
+            )
+            conn.commit()
+        updated = next(g for g in db.list_grants(ws.id) if g.id == rec.id)
+        assert updated.allowed_registry().get("drop/deliver") is None
 
 
 def test_lp03_cli_grant_help_and_delivery(tmp_path, monkeypatch, capsys):
-    """pcp grant create --lp dead_drop enables drop/deliver while keeping --lp federation unchanged."""
+    """pcp grant create --lp dead_drop requires --profile rw and enables drop/deliver without altering --lp federation."""
     db_path = tmp_path / "cli_lp03.db"
     monkeypatch.setenv("PCP_DB_PATH", str(db_path))
     assert main(["workspace", "create", "--slug", "green", "--name", "Green"]) == 0
@@ -562,19 +563,29 @@ def test_lp03_cli_grant_help_and_delivery(tmp_path, monkeypatch, capsys):
     assert main(["lp", "configure", "--workspace", "green", "--file", str(prof_file)]) == 0
     capsys.readouterr()
 
-    # Existing --lp federation grant retains its permissions (no lp.dead_drop).
+    # Existing --lp federation grant retains its local permissions (no lp.dead_drop).
     assert main(["grant", "create", "--workspace", "green", "--profile", "rw", "--lp", "federation"]) == 0
     fed_out = capsys.readouterr().out
     assert "lp.dead_drop" not in fed_out
     fed_url = next(line.split("Entry URL: ", 1)[1] for line in fed_out.splitlines() if "Entry URL: " in line)
     fed_path = urlsplit(fed_url).path
 
-    # Explicit --lp dead_drop grant enables drop/deliver.
+    # Incompatible (non-writable) profiles are rejected before issuing a grant; grant count stays unchanged.
+    db_before = Storage(db_path)
+    grants_before = len(db_before.list_grants())
+    for bad_profile in ("read", "read-batch", "partial-notes"):
+        assert main(["grant", "create", "--workspace", "green", "--profile", bad_profile, "--lp", "dead_drop"]) == 1
+        err = capsys.readouterr().err
+        assert "--profile rw" in err
+        assert len(Storage(db_path).list_grants()) == grants_before
+
+    # Explicit --lp dead_drop grant with writable profile enables drop/deliver.
     assert main(["grant", "create", "--workspace", "green", "--profile", "rw", "--lp", "dead_drop"]) == 0
     dd_out = capsys.readouterr().out
     assert "lp.dead_drop" in dd_out and "lp.federation" in dd_out
     dd_url = next(line.split("Entry URL: ", 1)[1] for line in dd_out.splitlines() if "Entry URL: " in line)
     dd_path = urlsplit(dd_url).path
+    assert len(Storage(db_path).list_grants()) == grants_before + 1
 
     cfg = Settings(db_path=db_path)
     db = Storage(db_path)

@@ -232,6 +232,12 @@ def _cmd_grant_create(args: argparse.Namespace) -> int:
             if scope.app:
                 print("LP-03 dead-drop delivery uses the workspace application.", file=sys.stderr)
                 return 1
+            if args.profile != "rw":
+                print(
+                    "LP-03 dead-drop delivery requires the writable workspace profile (--profile rw).",
+                    file=sys.stderr,
+                )
+                return 1
             if "std.board" not in modules:
                 modules += ("std.board",)
             modules += (FEDERATION, DEAD_DROP)

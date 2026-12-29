@@ -40,6 +40,11 @@ from pcp.nbl.types import LiteralRef, Operation, Plan, SlotRef, SlotResult
 from pcp.policy import extra_stage, required_by, validate_policy
 
 ClockFn = Callable[[], float]
+DEAD_DROP_PREREQUISITES = frozenset({"core.read", DISCOVERY, FEDERATION, "std.board"})
+
+
+def _has_dead_drop_prerequisites(modules: set[str] | frozenset[str] | tuple[str, ...]) -> bool:
+    return DEAD_DROP_PREREQUISITES <= set(modules)
 
 
 def epoch_to_iso(ts: float) -> str:
@@ -238,7 +243,12 @@ class GrantRecord:
             from pcp.nbl.registry import LP_EXTENSION_SPECS
 
             specs = list(self.application.registry.all_specs())
-            if not self.scope.app and {DISCOVERY, FEDERATION, DEAD_DROP, "std.board"} <= self.module_set:
+            if (
+                not self.scope.app
+                and self.protocol_version == "0.5"
+                and DEAD_DROP in self.module_set
+                and _has_dead_drop_prerequisites(self.module_set)
+            ):
                 specs.extend(LP_EXTENSION_SPECS)
             base = Registry(specs)
         return base.filter_by_modules(self.module_set, allowed_ops=self.scope.allowed_ops)
@@ -869,8 +879,8 @@ class Storage:
         application = self.applications.resolve(grant_scope.app)
         if SERVICES in mod_tuple and "std.note" not in mod_tuple:
             raise ValueError("lp.services requires std.note")
-        if DEAD_DROP in mod_tuple and not {FEDERATION, "std.board"} <= set(mod_tuple):
-            raise ValueError("lp.dead_drop requires lp.federation and std.board")
+        if DEAD_DROP in mod_tuple and not _has_dead_drop_prerequisites(mod_tuple):
+            raise ValueError("lp.dead_drop requires core.read, lp.discovery, lp.federation and std.board")
         if {DISCOVERY, FEDERATION, DEAD_DROP, SERVICES}.intersection(mod_tuple):
             if protocol_version != "0.5" or not {DISCOVERY, "core.read"} <= set(mod_tuple):
                 raise ValueError("LP requires PCP 0.5, core.read and lp.discovery")
