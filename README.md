@@ -8,6 +8,11 @@
 </p>
 
 <p align="center">
+  <strong>No paid AI subscription needed.</strong><br>
+  Works with free chatbot accounts and even in guest mode, as long as your chatbot can open links.
+</p>
+
+<p align="center">
   <a href="https://news.ycombinator.com/item?id=51012583"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/PCP-HackerGit-dark.png" />
     <img src="assets/PCP-HackerGit.png" width="250" alt="HackerGit · #2 Show HN of the Week · 197 points · week of Dec 21, 2026">
