@@ -42,6 +42,8 @@
 - **Unlimited Uploads** — Save files once and share them across as many chats as you like.
 - **System Read Access** — Let your AI explore your computer to help with your work.
 
+> **Windows** — The Freebotter installer is not yet digitally signed. Microsoft Defender SmartScreen may show a warning when you run it.
+
 <p align="center">
   <strong>Freebotter sets sail on December 29th.</strong><br>
   <a href="https://freebotter.com/#features"><strong>Explore Freebotter →</strong></a> · <a href="#quickstart">PCP quickstart</a>
