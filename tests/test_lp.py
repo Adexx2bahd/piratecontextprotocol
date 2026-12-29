@@ -574,7 +574,10 @@ def test_lp03_cli_grant_help_and_delivery(tmp_path, monkeypatch, capsys):
     db_before = Storage(db_path)
     grants_before = len(db_before.list_grants())
     for bad_profile in ("read", "read-batch", "partial-notes"):
-        assert main(["grant", "create", "--workspace", "green", "--profile", bad_profile, "--lp", "dead_drop"]) == 1
+        assert (
+            main(["grant", "create", "--workspace", "green", "--profile", bad_profile, "--lp", "dead_drop"])
+            == 1
+        )
         err = capsys.readouterr().err
         assert "--profile rw" in err
         assert len(Storage(db_path).list_grants()) == grants_before
