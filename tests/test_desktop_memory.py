@@ -34,7 +34,8 @@ SELECTION = {
 def test_models_are_local_and_invalid_resources_are_rejected(tmp_path):
     source = Path(__file__).resolve().parents[1] / "desktop" / "models" / "blink.q4"
     assert source.is_file()
-    table = vectors() or Vectors(source)
+    table = vectors()
+    assert table is not None, "Install the checkout in editable mode to load desktop/models/blink.q4."
     assert len(table.vocab) == 250000
     for a, b, c in [
         ("Reisekosten", "travel expenses", "my favorite food"),

@@ -22,7 +22,9 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: ${{ matrix.python }}
-      - run: python -m pip install '.[dev]'
+      # Desktop retrieval reads the checked-in model next to src/. The packages
+      # job separately installs and tests the lightweight server wheel.
+      - run: python -m pip install -e '.[dev]'
       - run: python -m pytest -q -rs --tb=short
 
   packages:

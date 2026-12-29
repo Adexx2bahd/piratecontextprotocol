@@ -14,6 +14,8 @@ uvx ruff@0.17.8 check src tests tools kit experiments examples desktop/tools des
 uvx ruff@0.17.8 format --check src tests tools kit experiments examples desktop/tools desktop/tests
 ```
 
+Keep the editable install for the full suite. It lets Freebotter load the checked-in memory table from `desktop/models/`. The standalone server wheel runs without this resource and is tested separately by the kit builder.
+
 The suite runs against synthetic grants in temporary databases. The Rev. 4 cases in `tests/fixtures/rev4` include 90 parser vectors and 14 HTML or Markdown bodies. Set `PCP_KIT_ROOT` only to compare against another complete copy. Pandoc enables an additional plain-text rendering check if installed.
 
 Keep new examples reproducible with a local node. Explain the behavior before and after the change, add a focused test and update the [relevant guide](docs/README.md). Run examples only with synthetic data. Remove capability URLs, contact profiles and private contents from screenshots or reports. A single browser trial can support an observation about that client and mode.
