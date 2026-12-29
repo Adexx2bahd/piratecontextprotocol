@@ -31,7 +31,8 @@
 
 <p align="center">
   <strong>No paid AI subscription needed.</strong><br>
-  Works with free chatbot accounts and even in guest mode, as long as your chatbot can open links.
+  Works with free chatbot accounts and even in guest mode, as long as your chatbot can open links.<br>
+  <a href="https://freebotter.com/#demo-screen-sharing"><strong>▶ Watch screen sharing</strong> (1:17)</a> · <a href="desktop/README.md#video-demos">All 7 demos</a>
 </p>
 
 **[Freebotter](https://freebotter.com/)** is a free desktop app for macOS, Windows and Linux. Connect your chatbot to your computer with a single [Pirate Context Protocol (PCP)](#pirate-context-protocol) link.

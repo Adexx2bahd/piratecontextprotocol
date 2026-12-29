@@ -8,6 +8,7 @@
 </p>
 
 <p align="center">
+  <a href="#video-demos">Demos</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#releases">Releases</a> ·
   <a href="../docs/freebotter/README.md">User guide</a> ·
@@ -21,6 +22,16 @@
 **Freebotter** connects your chatbot to your Mac, Windows or Linux computer. Choose a file, a project note or a window, then paste one temporary link into your chat.
 
 **No paid AI subscription needed.** Freebotter works with free chatbot accounts and even in guest mode if the chat can open links you paste. [Pirate Context Protocol (PCP)](../README.md#pirate-context-protocol) uses the chatbot’s existing web tools. You don’t need an API key or a plugin.
+
+## Video demos
+
+Watch Freebotter work with **ChatGPT in guest mode**. Each clip starts in the desktop app and follows the task through to the answer. The recordings are in English, with no audio.
+
+| Feature | Watch on [freebotter.com](https://freebotter.com/#demos) |
+| --- | --- |
+| **Screen sharing** | [Switch weeks on a chart and compare the new numbers (1:17)](https://freebotter.com/#demo-screen-sharing) |
+| **Memory** | [Read a note (0:35)](https://freebotter.com/#demo-memory-read) · [Search older notes (0:49)](https://freebotter.com/#demo-memory-search) · [Save a new note (0:41)](https://freebotter.com/#demo-memory-write) |
+| **Terminal** | [Run a pipeline (0:40)](https://freebotter.com/#demo-terminal-pipeline) · [Find duplicates (0:41)](https://freebotter.com/#demo-terminal-duplicates) · [Total two CSV columns (0:42)](https://freebotter.com/#demo-terminal-csv) |
 
 ## Quick start
 
