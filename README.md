@@ -51,6 +51,11 @@
 > **Windows** — The Freebotter installer is not yet digitally signed. Microsoft Defender SmartScreen may show a warning when you run it.
 
 <p align="center">
+  <a href="https://youtu.be/tBV5EizDzdE"><img src="assets/Freebotter-Demo.jpg" width="640" alt="Play my YouTube demo of how ChatGPT knows my plans while I’m signed out."></a><br>
+  <a href="https://youtu.be/tBV5EizDzdE"><strong>▶ Watch me demonstrate Freebotter · 4 min</strong></a>
+</p>
+
+<p align="center">
   <a href="https://freebotter.com/"><strong>Explore Freebotter →</strong></a> · <a href="desktop/README.md#releases">Downloads</a> · <a href="docs/freebotter/README.md">User guide</a> · <a href="desktop/README.md#build-from-source">Build from source</a> · <a href="#quickstart">PCP quickstart</a>
 </p>
 

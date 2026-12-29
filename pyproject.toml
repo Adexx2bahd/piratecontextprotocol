@@ -91,7 +91,7 @@ include = [
     "/desktop/src-tauri/.gitignore",
     "/assets/Freebotter-README.jpg", "/assets/Freebotter-GitHub-Evergreen.png",
     "/assets/Freebotter-Download-Mac.svg", "/assets/Freebotter-Download-Linux.svg",
-    "/assets/Freebotter-Download-Windows.svg",
+    "/assets/Freebotter-Download-Windows.svg", "/assets/Freebotter-Demo.jpg",
     "/assets/PCP-README-Banner.png", "/assets/PCP-Dashboard.png", "/assets/PCP-API-Section.png",
     "/assets/PCP-Architecture.svg", "/assets/PCP-Architecture-mobile.svg",
     "/assets/PCP-HackerGit.png", "/assets/PCP-HackerGit-dark.png", "/assets/PCP-Trendar.png",
