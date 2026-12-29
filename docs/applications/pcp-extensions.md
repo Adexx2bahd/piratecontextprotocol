@@ -39,7 +39,7 @@ Set `--expect-policy` on `pcp workspace create`, or use `pcp workspace policy` a
 | `stateful` | Any batch with `task/done`, `dd/claim`, `dd/reply`, `note/stage_delete`, `ticket/confirm` or `mem/set` on an existing key. A second assignment to the same key in one plan also needs a guard. |
 | `all` | Any batch containing a write, including `ticket/cancel` and operations that might yield UNCHANGED. |
 
-Policy applies to the entire NBL plan under the workspace writer lock. The first requiring slot determines the diagnostic. Missing guards yield `409 EXPECT_REQUIRED` with the current version. A stale explicit guard yields `409 VERSION_CONFLICT`. Inspect the current data before deciding on a new intent. A dry run may omit the guard and returns `EXPECT_REQUIRED_BY` if applicable. An exact write retry still resolves its receipt if the owner changed policy in the meantime. Registration metadata has no business effect and never advances STATE.
+Policy applies to the entire NBL plan under the workspace writer lock. The first requiring slot determines the diagnostic. Missing guards yield `409 EXPECT_REQUIRED` with the current version. A stale explicit guard yields `409 VERSION_CONFLICT`. Inspect the current data before deciding on a new intent. A dry run may omit the guard and return `EXPECT_REQUIRED_BY` if applicable. An exact write retry still resolves its receipt if the owner changed policy in the meantime. Registration metadata has no business effect and never advances STATE.
 
 ## Attribution and change history
 
