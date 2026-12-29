@@ -8,24 +8,6 @@
 </p>
 
 <p align="center">
-  <strong>No paid AI subscription needed.</strong><br>
-  Works with free chatbot accounts and even in guest mode, as long as your chatbot can open links.
-</p>
-
-<p align="center">
-  <a href="https://freebotter.com/"><strong>Explore Freebotter →</strong></a> · <a href="desktop/README.md#releases">Downloads</a> · <a href="docs/freebotter/README.md">User guide</a> · <a href="desktop/README.md#build-from-source">Build from source</a> · <a href="#quickstart">PCP quickstart</a>
-</p>
-
-**[Freebotter](https://freebotter.com/)** is a free desktop app for macOS, Windows and Linux. Connect your chatbot to your computer with a single [Pirate Context Protocol (PCP)](#pirate-context-protocol) link.
-
-- **Memory** — Give a trusted chat temporary read and write access to your active personal memories.
-- **Projects** — Keep notes and file copies together and choose which ones a chat can read.
-- **Computer use** — Share a window, browse accessible folders, run diagnostics or use built-in commands in one folder.
-- **FileShare** — Share files and folders once or keep local copies for future chats with Infinite Uploads.
-
-> **Windows** — The Freebotter installer is not yet digitally signed. Microsoft Defender SmartScreen may show a warning when you run it.
-
-<p align="center">
   <a href="https://news.ycombinator.com/item?id=51012583"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/PCP-HackerGit-dark.png" />
     <img src="assets/PCP-HackerGit.png" width="250" alt="HackerGit · #2 Show HN of the Week · 197 points · week of Dec 21, 2026">
@@ -45,6 +27,30 @@
   <a href="https://upstar.dev/t/python?p=day"><img src="assets/PCP-Upstar.png" width="148" alt="Upstar · #5 in Python over 24 hours on Dec 24, 2026"></a>
   <br>
   <sub>PCP rankings captured Dec 24, 2026 · <a href="https://hackergit.org/r/thom-heinrich/piratecontextprotocol">HackerGit</a> ranks GitHub projects. <a href="https://trendoday.com/hacker-news/story/51012583-show-hn-give-any-web-llm-read-write-access-to-your-stuff?source=hn-show-week&amp;date=2026-12-24">Trendoday</a> tracks the Show HN list.</sub>
+</p>
+
+<p align="center">
+  <strong>No paid AI subscription needed.</strong><br>
+  Works with free chatbot accounts and even in guest mode, as long as your chatbot can open links.
+</p>
+
+**[Freebotter](https://freebotter.com/)** is a free desktop app for macOS, Windows and Linux. Connect your chatbot to your computer with a single [Pirate Context Protocol (PCP)](#pirate-context-protocol) link.
+
+- **Memory** — Give a trusted chat temporary read and write access to your active personal memories.
+- **Projects** — Keep notes and file copies together and choose which ones a chat can read.
+- **Computer use** — Share a window, browse accessible folders, run diagnostics or use built-in commands in one folder.
+- **FileShare** — Share files and folders once or keep local copies for future chats with Infinite Uploads.
+
+<p align="center">
+  <a href="https://github.com/thom-heinrich/piratecontextprotocol/releases/download/freebotter-v0.8.4/Freebotter-0.8.4-Apple-Silicon.dmg"><img src="assets/Freebotter-Download-Mac.svg" width="252" alt="Download for Mac — Apple silicon · DMG"></a>
+  <a href="https://github.com/thom-heinrich/piratecontextprotocol/releases/download/freebotter-v0.8.4/Freebotter-0.8.4-Ubuntu-24.04-amd64.deb"><img src="assets/Freebotter-Download-Linux.svg" width="252" alt="Download for Linux — Ubuntu 24.04 · amd64"></a>
+  <a href="https://github.com/thom-heinrich/piratecontextprotocol/releases/download/freebotter-v0.8.4/Freebotter-0.8.4-Windows-x64-Unsigned-Test-Setup.exe"><img src="assets/Freebotter-Download-Windows.svg" width="252" alt="Download for Windows — x64 · Unsigned EXE"></a>
+</p>
+
+> **Windows** — The Freebotter installer is not yet digitally signed. Microsoft Defender SmartScreen may show a warning when you run it.
+
+<p align="center">
+  <a href="https://freebotter.com/"><strong>Explore Freebotter →</strong></a> · <a href="desktop/README.md#releases">Downloads</a> · <a href="docs/freebotter/README.md">User guide</a> · <a href="desktop/README.md#build-from-source">Build from source</a> · <a href="#quickstart">PCP quickstart</a>
 </p>
 
 # Pirate Context Protocol

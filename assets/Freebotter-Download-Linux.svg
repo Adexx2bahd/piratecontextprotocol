@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="252" height="76" viewBox="0 0 252 76" role="img" aria-labelledby="title">
+  <title id="title">Download for Linux — Ubuntu 24.04 · amd64</title>
+  <rect x="3" y="5" width="246" height="68" rx="11" fill="#151512"/>
+  <rect x="3" y="2" width="246" height="68" rx="11" fill="#ff552e" stroke="#151512" stroke-width="1.5"/>
+  <path d="M29 24v16m-7-7 7 7 7-7m-18 7v5a3 3 0 0 0 3 3h16a3 3 0 0 0 3-3v-5"
+        stroke="#151512" stroke-width="2.25" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#151512" font-family="Arial, Helvetica, Liberation Sans, sans-serif">
+    <text x="52" y="33" font-weight="700" font-size="17" letter-spacing="-.45">Download for Linux</text>
+    <text x="52" y="52" font-size="13">Ubuntu 24.04 · amd64</text>
+  </g>
+</svg>

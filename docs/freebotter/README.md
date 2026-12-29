@@ -6,6 +6,8 @@ Freebotter is a desktop app in beta. It gives a webchat a temporary link to note
 
 **Upgrading from PCP Desktop?** Freebotter keeps the same app identifier and local data folder. Open **Memory** for your existing notes and **FileShare → Infinite Uploads** for your saved copies. PCP Desktop remains the technical name in this repository.
 
+The screenshots use fictional data. Window selection and screen permissions vary by operating system.
+
 ## First launch
 
 Read **Free software. Yours to keep.** Choose **Read the MIT License** for the complete text. Select the acknowledgment and choose **Accept & Continue**. Closing the window without accepting leaves the notice in place for the next launch. Freebotter stores the time in UTC and app version locally. The installer includes the license and you can reopen it from **Settings → About**.
@@ -18,6 +20,8 @@ After you accept the license, the workspace opens directly. The four main areas 
 
 Select **?** at the top to replay the current section’s tour. Your selection and permissions stay as they are. Other **?** buttons explain the nearby control. A tour never starts a share, opens a file picker or captures your screen. The **Project Fjord** exercise remains optional in Settings.
 
+![The first Memory tour step highlights Memory in the sidebar and shows the language picker, Skip tour and Next.](Memory-Tour.png)
+
 ### Your first share
 
 Choose a starting point for the task you have in mind. The tour itself leaves your files private.
@@ -27,6 +31,10 @@ Choose a starting point for the task you have in mind. The tour itself leaves yo
 - **Explain what’s on screen.** [Preview a window](#ask-for-the-current-screen) and ask the chat to explain a specific message or control.
 
 For a file or project, review the total selection, leave **Allow write** off and choose **Start & copy prompt**. For personal context, use **Share memory** only if you want to share your whole active memory with write access. Paste the prompt and your task into the chat. Keep Freebotter open until you’re finished, then select **Stop sharing**. If the chat cannot reach your selection, see the [FAQ](../../desktop/README.md#faq).
+
+When **Your link is ready** appears, the right side shows the access level, the number of items and the time remaining. Use **Copy with prompt** to copy the same invitation again.
+
+![An active read-only share with two files, the remaining time, Copy with prompt and the red Stop sharing button.](Active-Share.png)
 
 ### Workspace and shortcuts
 
@@ -55,12 +63,21 @@ Select **I agree to the PCP Relay Terms** and **Accept & Share** to continue. Th
 
 **Cancel** leaves the share unopened. **Choose another connection** opens **Settings → Connection**. Selecting **This computer only** or a different server avoids the pcp.cx relay and its terms prompt. Save the choice and start sharing again. Local links are only accessible on that computer.
 
+<details>
+<summary>See the first connection prompt for pcp.cx</summary>
+
+![The relay consent dialog shows the terms, privacy notice and the option to choose another connection.](Relay-Consent.png)
+
+</details>
+
 ## Share files or folders
 
 1. Choose **FileShare → Files & folders**, then **Files** or **Folders**. In the system picker, use Command on macOS or Ctrl on Windows and Linux to select several items. You can also drop items on the main Files & folders view or on Memory. Both stage temporary originals. Dropping onto an open project creates fixed local copies there.
 2. Choose grid or list view. Check individual items, Shift-click a range or use **Select all**. Names such as `Archive` and `Archive (2)` distinguish folders with identical names. Click the selected item count to see the combined selection across all sections and review the access level and duration.
 3. Choose **Start & copy prompt** to include all checked items. With a mixed selection, **Share only** limits the new link to the current section. The direct button in a screen preview includes only that source. **Combine with more** adds the preview to the pending selection.
 4. Paste the prompt into your chat and keep Freebotter open. The live view displays the countdown and request count. **Copy read-only link** copies just the reader address. A writer prompt carries separate privileges, including when you copy it again.
+
+![FileShare with Planning notes.md selected for five minutes and Allow write off. The spreadsheet stays private.](FileShare-083.png)
 
 For a faster handoff, set access and duration, choose **Quick share** and select **Share files** or **Share folders**. Confirming the system picker starts a share with just those items and copies the prompt. The first hosted share still needs relay consent.
 
@@ -77,6 +94,10 @@ Stopping a share or reaching its time limit resets the selection and write acces
 3. Use **New note → Save & select** for a decision you want to keep. Check the project notes and copies you want to share, then use **Start & copy prompt**. A link that includes project notes, project copies or project write access reveals the project name.
 4. To resume in another chat, stop sharing, reopen the same project and select the material you want to send. Include any new notes you want the next chat to see. Create a fresh link.
 
+In this example, **Selection** contains the map and one decision. The unchecked task stays private.
+
+![The Field guide project with the Trail map PDF and the recycling decision selected, and the task to review the map unchecked.](Project-Selection.png)
+
 Stop sharing before you switch workspaces. Creating or switching projects clears the selection, releases any screen preview and turns off **Allow write**. The saved notes and copies remain in their own workspace. To return to your original library, choose **Memory**.
 
 **Computer use → Access** can expose live files outside your project. To limit a chat to project material, use the selection above.
@@ -89,6 +110,13 @@ Stop sharing before you switch workspaces. Creating or switching projects clears
 2. **Share memory** covers *all active personal memories*, even when the list is filtered. Archive anything you want to keep private before sharing. Projects, archived memories, file selections and screen previews stay outside this link. You can also start with an empty memory.
 3. Choose the duration and click **Share memory**. Review the scope and the risk of permanent changes. **Start & copy prompt** authorizes both reading and writing for this session. Anyone with the prompt can add or update memories without further confirmation. This includes new memories created during the session. Stopping the session revokes access and leaves saved changes in place.
 4. To share individual notes, create them in **Projects**. Project checkboxes and **Select matches** choose the scope there. Check **Also selected outside this filter** before starting. **Copy notes as text** works with selected project notes if the chat cannot open links.
+
+<details>
+<summary>Check what Share memory includes</summary>
+
+![Share all memories confirmation with three active memories, 30 minutes of read and write access and a warning about permanent changes.](Memory-Consent.png)
+
+</details>
 
 Choose **Created via link** in the filter to see entries created directly through a verified write link since version 0.8.2. The label records how the entry was created. It cannot identify who used the link. Previous entries and drafts saved manually stay unmarked. Editing a memory preserves its origin flag on this device.
 
@@ -140,6 +168,8 @@ The writing menu offers English or German suggestions. **WORD** selects a whole 
 
 ## Let a chat browse and search this computer
 
+![Computer use offers three separate tools. Choose Access to browse and search live folders.](Computer-Use.png)
+
 1. Open **Computer use → Access**. Leave **Allow write** off for read-only access or turn it on for the entire session. Choose **Review & start**.
 2. Check the locations and access level in the system dialog. Confirm the five-minute share. The app copies a prompt with the link. The locations include the home folder and accessible local roots or fixed Windows drives. The app uses your existing OS permissions.
 3. Paste the prompt into a trusted chat. Watch **Recent activity** and the countdown. **Stop sharing** ends access, including outstanding search links. A new session requires a fresh confirmation.
@@ -161,6 +191,8 @@ Use **NEXT** to continue scanning even when the current page has no matches. **S
 ## Run Terminal commands in one folder
 
 Open **Computer use → Terminal → Choose folder & start** and pick one local folder. Paste the copied prompt into a trusted chat. For up to five minutes, the chat can inspect visible entries and read supported text within the selected folder and its subfolders. Choose a folder you are comfortable sharing in full. Hidden names, links and sensitive locations are filtered, but ordinary files may still contain private information.
+
+![In Terminal, Choose folder and start opens the folder picker. Diagnostics only runs system checks without file access.](Folder-Terminal.png)
 
 Leave **Allow write** off for read-only access. **LARGEST FILES** lists the top three in the chosen folder. To include subfolders, try this request.
 
@@ -267,6 +299,8 @@ For a live source, anyone with the link can request new images. A still image st
 ### Ask for the current screen
 
 Open **Computer use → Screen sharing** and choose a window or display. Review the image before starting the share.
+
+![A local preview of the fictional Project Fjord budget window before sharing. Only the selected window is shown.](Window-Preview.png)
 
 Paste the prompt copied when the live share starts. **SCREEN NOW** requests the selected source. **FRAME CHECK** shows the matching frame ID, capture time in UTC and whether the bytes changed. It confirms a capture on the device. The check cannot tell you whether the chat opened or understood the image.
 
