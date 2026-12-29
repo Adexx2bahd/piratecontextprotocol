@@ -69,7 +69,7 @@ The first page shows the available data and actions. Your server checks permissi
 
 ## Quickstart
 
-[Start a free 60-minute workspace](https://pcp.cx/#demo) without registration. Start empty or choose **Try with sample data**. Pick a permission level, copy the prompt into your chat and watch for a link open or a saved reply. Use test data only. You can delete the workspace early to stop both links. [Verify that an agent's first write actually happened](experiments/temporary-workspaces/README.md#verify-an-agents-first-write).
+[Start a free 60-minute workspace](https://pcp.cx/#demo) without registration. Start empty or choose **Try with sample data**. Pick a permission level, copy the prompt into your chat and watch for a link to open or a saved reply. Use test data only. You can delete the workspace early to stop both links. [Verify that an agent's first write actually happened](experiments/temporary-workspaces/README.md#verify-an-agents-first-write).
 
 To keep workspaces on your own machine, give a coding agent with terminal access this prompt.
 
