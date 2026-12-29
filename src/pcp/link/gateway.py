@@ -27,12 +27,14 @@ from pcp.moderation import BLOCK, block_request, footer, reference, secret
 from pcp.negotiate import HTML_MEDIA, negotiate_media_type
 
 from . import (
+    BASE,
     CONNECT,
     ENTRY,
     MAX_TTL,
     MODULES,
     PROTOCOL,
     check_files,
+    explorer,
     origin,
     parse_time,
     snapshot,
@@ -40,6 +42,7 @@ from . import (
 )
 
 LOOPBACK = re.compile(r"https?://(?:localhost|127\.0\.0\.1|\[::1\])(?::\d+)?")
+CHILD = re.compile(BASE + explorer.SUFFIX.pattern)
 WAIT = 3
 
 
@@ -72,7 +75,7 @@ class Window:
 
 
 class Share:
-    def __init__(self, ws, ttl):
+    def __init__(self, ws, ttl, protocol):
         self.ws = ws
         self.cap = generate_cap()
         self.reference = None
@@ -82,6 +85,8 @@ class Share:
         self.writer = asyncio.Lock()
         self.pending = {}
         self.digest = None
+        self.snapshot_id = generate_seed() if protocol == explorer.PROTOCOL else None
+        self.pages = {}
         self.reads = Window(20, 2)
         self.closed = False
 
@@ -136,7 +141,8 @@ class Share:
         if waiting.done():
             raise ValueError
         rows = msg.get("data")
-        check_files(rows)
+        if not self.snapshot_id:
+            check_files(rows)
         parse_time(msg["observed"])
         parse_time(msg["at"])
         expected = snapshot(rows, msg["observed"], key)
@@ -148,7 +154,12 @@ class Share:
         if self.digest is not None and self.digest != digest:
             raise ValueError
         self.digest = digest
-        waiting.set_result(msg)
+        if self.snapshot_id:
+            tree = explorer.Explorer(rows, msg["observed"], self.snapshot_id)
+            self.pages = tree.page_counts()
+            waiting.set_result(tree)
+        else:
+            waiting.set_result(msg)
 
 
 async def receive(ws, limit):
@@ -167,7 +178,7 @@ async def receive(ws, limit):
 def render(share, doc, media, reader, host):
     heading = "PCP Link · Shared text" if doc else "PCP Link · Help"
     lines = [
-        "PCP: 0.4 | PROFILE: link.files | STATE: v1",
+        f"PCP: 0.4 | PROFILE: {explorer.PROTOCOL if share.snapshot_id else 'link.files'} | STATE: v1",
         "MODULES: " + " ".join(MODULES),
         f"ACCESS: READ ONLY | EXPIRES: {share.expires}",
     ]
@@ -187,7 +198,12 @@ def render(share, doc, media, reader, host):
     else:
         lines.extend(
             [
-                "GET the entry to read the selected text files. REFRESH reads the same snapshot.",
+                (
+                    "Follow DIR and FILE to open items. NEXT and PREV change pages. UP and ROOT return "
+                    "to directories. REFRESH reads the same snapshot. Cite the relative name, snapshot and lines."
+                    if share.snapshot_id
+                    else "GET the entry to read the selected text files. REFRESH reads the same snapshot."
+                ),
                 "No writes, file paths, or commands are accepted. The owner can stop sharing at any time.",
             ]
         )
@@ -229,9 +245,10 @@ def gateway(public_origin=None):
     async def connect(ws: WebSocket):
         source = ws.client.host if ws.client else "unknown"
         sender = ws.headers.get("origin")
+        protocol = next((p for p in ws.scope["subprotocols"] if p in (PROTOCOL, explorer.PROTOCOL)), None)
         if (
             ws.scope["query_string"]
-            or PROTOCOL not in ws.scope["subprotocols"]
+            or not protocol
             or (sender is not None and sender != host and not LOOPBACK.fullmatch(sender))
             or len(ws.headers.getlist("origin")) > 1
             or not registrations.admit(source)
@@ -243,7 +260,7 @@ def gateway(public_origin=None):
         peers[source] += 1
         share = None
         try:
-            await ws.accept(subprotocol=PROTOCOL)
+            await ws.accept(subprotocol=protocol)
             first = await asyncio.wait_for(receive(ws, 4096), 5)
             ttl = first.get("ttl")
             if (
@@ -253,7 +270,7 @@ def gateway(public_origin=None):
                 or first != {"t": "open", "resume": False, "ttl": ttl}
             ):
                 raise ValueError
-            share = Share(ws, ttl)
+            share = Share(ws, ttl, protocol)
             if block_key:
                 share.reference = reference("F")
             if share.cap in active:
@@ -315,8 +332,13 @@ def gateway(public_origin=None):
             or "transfer-encoding" in request.headers
         ):
             return answer(400)
-        match = ENTRY.fullmatch(raw.decode("ascii", "replace"))
+        path = raw.decode("ascii", "replace")
+        child = CHILD.fullmatch(path)
+        match = child or ENTRY.fullmatch(path)
         if not match:
+            return answer(404)
+        share = active.get(match[1])
+        if child and (not share or not share.live() or int(child[3]) > share.pages.get(child[2], 0)):
             return answer(404)
         if request.method == "HEAD":
             return answer(200)
@@ -326,7 +348,6 @@ def gateway(public_origin=None):
         media = negotiate_media_type(request.headers.get("accept"))
         if not media:
             return answer(406)
-        share = active.get(match[1])
         if not share or not share.live():
             return answer(404)
         if (
@@ -337,7 +358,7 @@ def gateway(public_origin=None):
         ):
             return answer(429)
         doc = None
-        if not match[2]:
+        if child or not match[2]:
             outstanding += 1
             try:
                 doc = await asyncio.wait_for(share.fetch(match[0], media), WAIT)
@@ -347,7 +368,21 @@ def gateway(public_origin=None):
                 outstanding -= 1
             if not doc or not share.live():
                 return answer(404)
-        page = render(share, doc, media, reader_ua_prefix(ua), host)
+        reader = reader_ua_prefix(ua)
+        if isinstance(doc, explorer.Explorer):
+            base_url = f"{host}/0.4/{share.cap}/s/{generate_seed()}"
+            page = doc.render(
+                base_url,
+                media,
+                node_id=child[2] if child else None,
+                page=int(child[3]) if child else 1,
+                reader=reader,
+                expires=share.expires,
+                help_url=base_url + "/help",
+                extra=footer(host, share.reference, media == HTML_MEDIA) if share.reference else "",
+            )
+        else:
+            page = render(share, doc, media, reader, host)
         if usage.SOCKET and doc is not None:
             usage.add("fileRead", usage.actor(request.headers))
         return answer(200, page, media)

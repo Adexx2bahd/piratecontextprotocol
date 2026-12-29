@@ -36,17 +36,15 @@
 
 **[Freebotter](https://freebotter.com/)** is a free desktop app for macOS, Windows and Linux. Connect your chatbot to your computer with a single [Pirate Context Protocol (PCP)](#pirate-context-protocol) link.
 
-- **Screen Sharing** — Share a screen or window on supported systems.
-- **Terminal Access** — Give your chatbot scoped access to your terminal.
-- **Persistent Memory** — Carry your project notes from one AI chat to the next.
-- **Unlimited Uploads** — Save files once and share them across as many chats as you like.
-- **System Read Access** — Let your AI explore your computer to help with your work.
+- **Memory** — Give a trusted chat temporary read and write access to your active personal memories.
+- **Projects** — Keep notes and file copies together and choose which ones a chat can read.
+- **Computer use** — Share a window, browse accessible folders, run diagnostics or use built-in commands in one folder.
+- **FileShare** — Share files and folders once or keep local copies for future chats with Infinite Uploads.
 
 > **Windows** — The Freebotter installer is not yet digitally signed. Microsoft Defender SmartScreen may show a warning when you run it.
 
 <p align="center">
-  <strong>Freebotter sets sail on December 29th.</strong><br>
-  <a href="https://freebotter.com/#features"><strong>Explore Freebotter →</strong></a> · <a href="#quickstart">PCP quickstart</a>
+  <a href="https://freebotter.com/"><strong>Explore Freebotter →</strong></a> · <a href="desktop/README.md#releases">Downloads</a> · <a href="docs/freebotter/README.md">User guide</a> · <a href="desktop/README.md#build-from-source">Build from source</a> · <a href="#quickstart">PCP quickstart</a>
 </p>
 
 # Pirate Context Protocol
@@ -91,11 +89,25 @@ Open `http://127.0.0.1:8766/`. Create a workspace if you need one. To run the st
 
 </details>
 
+<a id="pcp-desktop"></a>
+
+### Freebotter
+
+[Freebotter](desktop/README.md) is the desktop app for PCP. Choose **Memory → Share memory** to give a trusted chat temporary read and write access to all active personal memories. For specific notes and file copies, use [Projects](docs/freebotter/README.md#work-on-a-project). **FileShare** shares files and folders. **Computer use** provides Terminal, screen sharing and live file access. Keep the app open while sharing.
+
+Use [AI collaboration](docs/freebotter/README.md#have-a-second-ai-review-the-work) to give one chat an editor link and a second chat a read-only reviewer link. The [relay](docs/applications/desktop-relay.md) sees the requested content in transit.
+
+For a separate five-minute session, choose **Computer use → Terminal** for [read-only diagnostics](docs/freebotter/README.md#diagnose-a-slow-computer) or [built-in commands in one folder](docs/freebotter/README.md#run-terminal-commands-in-one-folder). **Computer use → Access** offers [live browsing and search](docs/freebotter/README.md#let-a-chat-browse-and-search-this-computer) across the local drives you confirm. Review the scope before enabling **Allow write**.
+
 ### Your server. Your rules.
 
 Run `pcp cockpit` to manage applications, create agent links and control access from one [dashboard](docs/deployment/owner.md).
 
 [![PCP server dashboard in dark mode showing sample activity, connectivity and applications](assets/PCP-Dashboard.png)](docs/deployment/owner.md)
+
+### Work across webchats
+
+In the PCP dashboard, open **Links & Access → Free webchat** to share selected records with a temporary read link. Review the chat’s JSON reply, save a verified note and share it with a new chat. [Try the full handoff](docs/applications/webchat.md).
 
 ### Connect an MCP server
 

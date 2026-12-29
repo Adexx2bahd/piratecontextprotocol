@@ -8,7 +8,7 @@ from fastapi.testclient import TestClient
 
 from pcp.app import create_app
 from pcp.cli import main
-from pcp.cockpit import demo_app, make_cockpit
+from pcp.cockpit import demo_app, make_cockpit, owner_listener
 from pcp.config import Settings
 from pcp.nbl.registry import ALL_BASIC_V05_MODULES
 from pcp.storage import Storage
@@ -66,6 +66,19 @@ def test_cockpit_is_only_on_owner_listener(local):
         == 403
     )
     assert store.list_workspaces() == []
+
+
+@pytest.mark.parametrize("require_admin", [False, True])
+def test_loopback_listener_preserves_multiline_program(local, require_admin):
+    _, store, cfg = local
+    ws = store.create_workspace(slug="fjord", name="Fjord")
+    cap, _ = store.create_grant(ws.id, modules=ALL_BASIC_V05_MODULES, protocol_version="0.5")
+    base = f"{cfg.normalized_prefix_v05}/{cap}"
+    with TestClient(owner_listener(cfg, store, require_admin=require_admin)) as c:
+        path = base + "/n/" + "P" * 16 + "/b/note/add/One%0ATwo%2F%252F"
+        assert c.get(path).status_code == 200
+        _, _, note = store.read_object(cap, "note", 1, protocol_version="0.5")
+        assert note.content == "One\nTwo/%2F"
 
 
 def test_grant_lifecycle_and_playground(local):
@@ -146,11 +159,13 @@ def test_applications_demo_does_not_change_owner_data(local):
     assert demo["origin"] is None and demo["prefix"] == "/demo/pcp/0.5"
     base = demo["prefix"] + "/" + demo["examples"]["1"]
     assert c.get(base).status_code == 200
-    assert c.get(base + "/n/" + "D" * 16 + "/b/note/add/Example").status_code == 200
+    assert c.get(base + "/n/" + "D" * 16 + "/b/note/add/Example%0AText").status_code == 200
     after = c.get("/demo/_cockpit/state").json()
     assert after["counts"]["notes"] == demo["counts"]["notes"] + 1
     assert after["counts"]["receipts"] == demo["counts"]["receipts"] + 1
-    assert c.get("/demo/_cockpit/links/catalog?wid=1").json()["records"]["notes"][0]["text"] == "Example"
+    assert (
+        c.get("/demo/_cockpit/links/catalog?wid=1").json()["records"]["notes"][0]["text"] == "Example\nText"
+    )
     owner = c.get("/_cockpit/state").json()
     assert owner["workspace"]["name"] == "Design" and not owner["demo"]
     assert owner["counts"]["notes"] == owner["counts"]["receipts"] == 0

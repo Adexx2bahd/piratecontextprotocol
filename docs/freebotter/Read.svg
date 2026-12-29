@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="390" viewBox="0 0 900 390" role="img" aria-labelledby="title desc">
+  <title id="title">Reading a shared file</title>
+  <desc id="desc">Freebotter opens an outbound WebSocket to the relay. The chat opens a link and the relay requests a view. Freebotter checks access, returns a text preview and the relay renders it for the chat.</desc>
+  <defs>
+    <style>
+      text{font-family:Arial,Helvetica,sans-serif;font-size:17px;fill:#fff4df;text-anchor:middle}
+      .key{font:700 14px 'Courier New',monospace;letter-spacing:1.6px;fill:#ff7855}
+      .actor{font-size:21px;font-weight:bold}
+      .box{fill:#232321;stroke:#55524b}
+      .guide{stroke:#706b60;stroke-width:1.3;stroke-dasharray:4 6}
+      .icon,.req,.resp{fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+      .icon,.req{stroke:#ff7855}
+      .resp{stroke:#fff4df}
+      .action{fill:#ff8868}
+    </style>
+  </defs>
+  <rect width="900" height="390" rx="14" fill="#141412"/>
+  <path d="M37 18q1 11 11 12-10 1-11 12-1-11-11-12 10-1 11-12" fill="#ff6946"/>
+  <text class="key" x="125" y="35">FILE PREVIEW</text>
+  <path d="M212 30H679" stroke="#514d43"/>
+  <text class="key" x="782" y="35">READ ONLY · 5 MIN</text>
+  <g class="box">
+    <rect x="34" y="60" width="220" height="56" rx="9"/>
+    <rect x="340" y="60" width="220" height="56" rx="9"/>
+    <rect x="646" y="60" width="220" height="56" rx="9"/>
+  </g>
+  <g class="icon">
+    <path d="M86 77h22q3 0 3 3v12q0 3-3 3H95l-9 6v-6q-3 0-3-3V80q0-3 3-3ZM90 84h14m-14 5h9"/>
+    <rect x="381" y="76" width="28" height="10" rx="2"/>
+    <rect x="381" y="91" width="28" height="10" rx="2"/>
+    <path d="M386 81h2m-2 15h2m7-15h8m-8 15h8"/>
+    <rect x="684" y="77" width="29" height="19" rx="2"/>
+    <path d="M680 100h37"/>
+  </g>
+  <text class="actor" x="164" y="95">AI chat</text>
+  <text class="actor" x="472" y="95">PCP relay</text>
+  <text class="actor" x="780" y="95">Freebotter</text>
+  <path class="guide" d="M144 116v234M450 116v234M756 116v234"/>
+  <text x="603" y="144" class="action">Opens a WebSocket</text>
+  <path class="req" d="M756 155H450l10-6m-10 6 10 6"/>
+  <text x="297" y="184" class="action">HTTPS GET</text>
+  <path class="req" d="M144 195H450l-10-6m10 6-10 6"/>
+  <text x="603" y="224" class="action">Requests the view</text>
+  <path class="req" d="M450 235H756l-10-6m10 6-10 6"/>
+  <rect x="668" y="248" width="176" height="33" rx="16.5" fill="#39241e" stroke="#8e4835"/>
+  <text x="756" y="270" class="action">Checks access</text>
+  <text x="603" y="298">Text and links</text>
+  <path class="resp" d="M756 309H450l10-6m-10 6 10 6"/>
+  <text x="297" y="338">HTML or Markdown</text>
+  <path class="resp" d="M450 349H144l10-6m-10 6 10 6"/>
+  <text x="144" y="375" font-weight="bold">File preview</text>
+</svg>

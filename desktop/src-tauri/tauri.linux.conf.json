@@ -1,0 +1,14 @@
+{
+  "bundle": {
+    "linux": {
+      "deb": {
+        "files": {
+          "/usr/share/doc/freebotter/copyright": "../../LICENSE"
+        },
+        "depends": ["libc6 (>= 2.38)", "libxcb1", "libxcb-composite0", "libxcb-res0"],
+        "conflicts": ["pcp-desktop"],
+        "replaces": ["pcp-desktop"]
+      }
+    }
+  }
+}

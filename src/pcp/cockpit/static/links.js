@@ -20,6 +20,7 @@ export function shareLink({ grant, address, nonce, modal, btn, esc, copy, failur
     'Share with a chatbot',
     `<div class="flow share-box">
     <p><b>${esc(grant.label)}</b> · ${grant.partial ? 'Selected records' : grant.write ? 'Read & write' : 'Read only'}${grant.expires ? ' · expires ' + esc(new Date(grant.expires * 1000).toLocaleString()) : ''}</p>
+    ${grant.application ? '' : '<a href="#chat" class="btn">Free webchat · Create a separate read-only handoff ↗</a>'}
     <label>Open at<select id="entry-point"><option value="">Fat landing page</option></select></label>
     <label>Entry URL<input class="field" id="link-url" value="${esc(base)}" readonly></label>
     <label><input id="fresh" type="checkbox"> Use a fresh read address</label>

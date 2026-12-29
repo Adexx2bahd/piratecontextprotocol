@@ -7,6 +7,7 @@ import { api, adminRoot, nestedDemo, attachSession } from './session.js'
 import { applicationMenu, applicationManager } from './applications.js'
 import { server, checkStatus, diagnose, tools } from './server.js'
 import { anything } from './anything.js'
+import { chat } from './chat.js'
 import { links, shareLink } from './links.js'
 import { icon } from './icons.js'
 import { playground } from './playground.js'
@@ -22,6 +23,7 @@ const pages = {
   share: 'Share files',
   create: 'Create application',
   links: 'Links & Access',
+  chat: 'Free webchat',
   grants: 'Grants',
   activity: 'Activity',
   playground: 'NBL Playground',
@@ -35,7 +37,7 @@ if (usageEnabled) {
   $('#dev-list').insertAdjacentHTML('afterbegin', '<a href="#usage">Usage</a>')
 }
 if (moderation) pages.reports = 'Abuse reports'
-const accessPages = ['links', 'grants', 'activity']
+const accessPages = ['links', 'chat', 'grants', 'activity']
 const developerPages = ['usage', 'playground', 'inspector', 'docs']
 const demoTab = 'demo-workspace'
 
@@ -50,7 +52,7 @@ $('#leave-demo').href = adminRoot + '/#server'
 attachSession(failure)
 watchReports()
 attachHelp()
-let stopShare, stopMcp, pendingFile
+let stopShare, stopChat, stopMcp, pendingFile
 function closeMenus(except) {
   for (const menu of menus) {
     if (menu === except) continue
@@ -416,6 +418,8 @@ function renderMast() {
 
 function render() {
   pageVersion++
+  stopChat?.()
+  stopChat = null
   if (stopMcp) {
     stopMcp()
     stopMcp = null
@@ -521,6 +525,9 @@ function render() {
     case demoTab:
       demoWorkspace().catch(failure)
       break
+    case 'chat':
+      stopChat = chat({ ...nodeContext(), state, remember, refresh })
+      break
     case 'links': {
       const wid = current.id
       links({
@@ -608,7 +615,7 @@ async function refresh(wid = current?.id, passive = false) {
   }
   $('#sample').hidden = !data.demo
   if (passive && tab() === 'links') return
-  if (passive && tab() === 'playground' && current?.id === data.workspace?.id) {
+  if (passive && ['chat', 'playground'].includes(tab()) && current?.id === data.workspace?.id) {
     if (current) Object.assign(current, data.workspace)
     renderMast()
     if ($('#policy')) $('#policy').textContent = 'Policy · ' + current.policy

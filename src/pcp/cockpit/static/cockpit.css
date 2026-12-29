@@ -423,3 +423,15 @@ pre{max-height:340px;overflow:auto;background:var(--bg);padding:16px;border-radi
 .endpoint-field small{display:block;color:var(--dim);font:13px/1.45 Inter,sans-serif}
 .endpoint-field input:disabled{opacity:.55}
 @media(max-width:860px){.endpoint-builder{grid-template-columns:minmax(0,1fr)}}
+
+/* Webchat */
+.webchat .flow > *{min-width:0;overflow-wrap:anywhere}
+.webchat .stamp{line-height:1.55}
+.webchat #chat-files .share-grid{grid-template-columns:1fr}
+.webchat .head{flex-wrap:wrap}
+.webchat .badge{white-space:normal;overflow-wrap:anywhere}
+.webchat .pick code{flex-shrink:0}
+.webchat pre,.webchat textarea{word-break:normal;overflow-wrap:anywhere}
+.webchat #proof-body pre{max-height:none;unicode-bidi:plaintext}
+.webchat [hidden]{display:none}
+@media(max-width:480px){#access-tabs{flex-wrap:wrap;column-gap:13px;row-gap:0}#access-tabs a{font-size:12px}}

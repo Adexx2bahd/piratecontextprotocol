@@ -1,0 +1,236 @@
+.file-browser {
+  --file-selected: var(--accent, #0668ca);
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.file-browser .footline {
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.file-browser .footline > .inline {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.file-browser .footline > .inline:last-child {
+  margin-left: auto;
+  gap: 12px;
+}
+.file-views {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 8px;
+  color: var(--dim);
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+.file-views button {
+  width: 32px;
+  height: 26px;
+  border-radius: 6px;
+  color: inherit;
+  transition: background 0.12s ease;
+}
+.file-views button:hover {
+  color: var(--ink);
+}
+.file-views [aria-pressed='true'] {
+  background: var(--card);
+  color: var(--ink);
+  box-shadow:
+    0 1px 3px #00133b24,
+    0 0 0 0.45px #00133b1a;
+}
+.file-symbols {
+  position: absolute;
+  pointer-events: none;
+}
+.file-glyph {
+  width: 33px;
+  height: 33px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 1px 1px #13273f26);
+}
+#library .file-browser .list {
+  max-height: none;
+  overflow: visible;
+  border: none;
+}
+#library .file-browser .file-entry {
+  min-width: 0;
+  padding: 0;
+  border: none;
+  position: relative;
+  border-radius: 8px;
+  color: var(--ink);
+  background: none;
+}
+#library .file-browser .file-entry .choice {
+  min-width: 0;
+  user-select: none;
+  -webkit-user-select: none;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+#library .file-browser .file-entry .choice b {
+  font-size: 13px;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.file-browser .file-entry .choice input {
+  accent-color: var(--file-selected);
+  cursor: pointer;
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.file-browser .file-entry .icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  flex: none;
+}
+#library .file-browser .file-entry .icon:hover {
+  color: var(--hot);
+  background: color-mix(in srgb, var(--ink) 9%, transparent);
+}
+#library .file-browser[data-view='grid'] .list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(126px, 100%), 1fr));
+  align-items: start;
+  gap: 14px 6px;
+  padding: 5px 0;
+}
+#library .file-browser[data-view='grid'] .choice {
+  padding: 6px 3px 8px;
+  flex-direction: column;
+  gap: 3px;
+  text-align: center;
+}
+#library .file-browser[data-view='grid'] .choice b {
+  max-width: 100%;
+  border-radius: 5px;
+  padding: 2px 6px;
+}
+#library .file-browser[data-view='grid'] .choice small {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+#library .file-browser[data-view='grid'] .choice input {
+  position: absolute;
+  right: max(2px, calc(50% - 50px));
+  top: 4px;
+  margin: 0;
+  z-index: 1;
+  border-radius: 50%;
+}
+@media (forced-colors: none) {
+  #library .file-browser[data-view='grid'] .choice input {
+    appearance: none;
+    display: grid;
+    place-content: center;
+    width: 18px;
+    height: 18px;
+    border: 1px solid var(--rule);
+    background: var(--card);
+  }
+  #library .file-browser[data-view='grid'] .choice input:checked {
+    border-color: var(--bg);
+    background: var(--file-selected);
+  }
+  #library .file-browser[data-view='grid'] .choice input:checked::after {
+    content: '';
+    transform: translateY(-1px) rotate(-45deg);
+    width: 7px;
+    height: 3px;
+    border-left: 1.8px solid white;
+    border-bottom: 1.8px solid white;
+  }
+}
+.file-browser[data-view='grid'] .file-entry .icon {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .file-browser[data-view='grid'] .file-entry:not(:hover, :focus-within) .icon {
+    opacity: 0;
+  }
+  #library .file-browser[data-view='grid'] .file-entry:not(:hover, :focus-within) input:not(:checked) {
+    opacity: 0;
+  }
+}
+.file-browser[data-view='grid'] .file-glyph {
+  width: 94px;
+  height: 94px;
+  padding: 5px;
+  border-radius: 11px;
+  margin-bottom: 2px;
+  transition: background 0.15s ease;
+}
+.file-browser[data-view='grid'] .choice:hover .file-glyph {
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+}
+.file-browser[data-view='grid'] input:checked + .file-glyph {
+  background: color-mix(in srgb, var(--file-selected) 10%, var(--bg));
+  filter: none;
+}
+#library .file-browser[data-view='grid'] input:checked ~ b {
+  background: var(--file-selected);
+  color: white;
+}
+#library .file-browser .file-entry:has(:focus-visible) {
+  outline: 2px solid var(--file-selected);
+  outline-offset: 1px;
+}
+#library .file-browser[data-view='list'] .file-entry {
+  padding-right: 5px;
+}
+#library .file-browser[data-view='list'] .file-entry:nth-child(even) {
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
+}
+#library .file-browser[data-view='list'] .file-entry:has(:checked) {
+  background: color-mix(in srgb, var(--file-selected) 11%, var(--bg));
+}
+#library .file-browser[data-view='list'] .file-entry .choice {
+  padding: 6px;
+}
+#library .file-browser[data-view='list'] .choice small {
+  flex: none;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  margin: 0 0 0 auto;
+  max-width: 31%;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 480px) {
+  #library .file-browser[data-view='grid'] .list {
+    grid-template-columns: repeat(auto-fill, minmax(min(112px, 100%), 1fr));
+  }
+  .file-browser[data-view='grid'] .file-glyph {
+    width: 80px;
+    height: 80px;
+  }
+  #library .file-browser[data-view='list'] .file-entry .choice {
+    display: grid;
+    grid-template-columns: 20px 30px minmax(0, 1fr);
+    gap: 2px 5px;
+  }
+  #library .file-browser[data-view='list'] .choice :is(input, svg) {
+    grid-row: span 2;
+  }
+  #library .file-browser[data-view='list'] .choice small {
+    grid-column: 3;
+    text-align: left;
+    margin: 0;
+    max-width: none;
+  }
+}

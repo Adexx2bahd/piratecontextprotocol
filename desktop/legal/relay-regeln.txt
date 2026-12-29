@@ -1,0 +1,53 @@
+Nutzungsbedingungen für das Freebotter-Relay
+
+Version 2026-12-28.1
+
+1. Kostenloser und freiwilliger Dienst
+
+Thomas „Thom“ Heinrich bietet das Relay auf pcp.cx für Freebotter kostenlos als Beta-Dienst an. Die Anbieter- und Kontaktdaten findest du unter https://pcp.cx/impressum.
+
+Diese Bedingungen gelten nur für das Freebotter-Relay auf pcp.cx. Seine Nutzung ist freiwillig und unabhängig von der MIT-Lizenz der Desktop-App. Du kannst die App lokal nutzen oder einen anderen Server wählen, ohne diesen Bedingungen zuzustimmen. Für andere Server und die gesonderten öffentlichen Tests auf pcp.cx gelten eigene Regeln.
+
+2. Eine Freigabe starten
+
+Du kannst diese Bedingungen vor deiner Zustimmung lesen und speichern. Deine Zustimmung gilt für Freigaben, die du unter dieser Fassung der Bedingungen startest. Allein durch deine Zustimmung erhält niemand Zugriff auf dein Gerät. Du wählst aus, was du freigibst und welche Rechte du erteilst. Prüfe vor dem Start die angezeigte Dauer.
+
+Für gewöhnliche Freigaben kannst du 5, 15, 30 oder 60 Minuten wählen. Enthält eine Freigabe ein Fenster oder einen Bildschirm, dauert sie höchstens 5 Minuten. Auch Sitzungen mit „Share computer“ oder „Terminal“ dauern höchstens 5 Minuten.
+
+3. Welche Daten das Relay sehen kann
+
+Das Relay leitet Anfragen an Freebotter auf deinem Gerät weiter und übermittelt die Antworten. Dabei verarbeitet es die übertragenen Daten vorübergehend und kann die Inhalte einsehen. Je nach Freigabe können dazu Notizen, Dateien, Namen, Bildschirmaufnahmen, Diagnoseergebnisse, Suchbegriffe und Anweisungen für Änderungen gehören.
+
+Gib nur Inhalte frei, die du weitergeben darfst. Prüfe deine Auswahl auf Passwörter, vertrauliche Informationen und personenbezogene Daten anderer Menschen. Hinweise zur Verarbeitung personenbezogener Daten findest du unter https://pcp.cx/datenschutz.
+
+4. Links und Schreibzugriff
+
+Wer einen aktiven Link besitzt, kann die damit vergebenen Rechte nutzen. Halte Links und Prompts vertraulich. Sende einen reinen Leselink, wenn das genügt. Stoppe die Freigabe sofort, wenn du den falschen Link verschickt hast oder eine unerwünschte Weitergabe vermutest.
+
+Mit „Allow write“ kann der Inhaber eines Schreiblinks im freigegebenen Umfang mehrfach Änderungen vornehmen, ohne dass du jede Änderung erneut bestätigen musst. Je nach Freigabe lassen sich etwa Notizen bearbeiten oder Dateien überschreiben oder leeren. Schon der automatische Abruf einer vollständigen Schreibadresse kann eine Änderung auslösen. Sichere wichtige Daten vorher. Prüfe nach einem Abbruch das Ergebnis auf deinem Gerät, bevor du den Vorgang wiederholst.
+
+5. KI-Dienste und andere Empfänger
+
+Der von dir gewählte Chatdienst und andere Empfänger können den Link und die erhaltenen Informationen verarbeiten. Sie können Kopien über das Ende der Freigabe hinaus behalten. Prüfe vor dem Versenden die Bedingungen und Datenschutzeinstellungen des Anbieters. KI-Assistenten können Anweisungen missverstehen oder Fehler machen.
+
+6. Verfügbarkeit und Ende der Freigabe
+
+Du kannst eine Freigabe jederzeit mit „Stop sharing“ oder durch Beenden von Freebotter stoppen. Der Zugriff endet auch bei Ablauf der Sitzung oder Verlust der Verbindung. Nach dem Stopp sind keine neuen Abrufe mehr möglich. Bereits ausgeführte Änderungen bleiben bestehen. Schon übermittelte Daten lassen sich nicht zurückholen.
+
+Für die Beta ist keine feste Verfügbarkeit zugesichert. Wartung, technische Grenzen oder Störungen können eine Sitzung vor dem angezeigten Ende unterbrechen. Bewahre eigene Kopien auf. Verlasse dich bei Notfällen oder anderen Aufgaben, die keine Unterbrechung vertragen, nicht auf das Relay.
+
+7. Missbrauch und Einschränkungen
+
+Du darfst keine rechtswidrigen Inhalte übermitteln, Rechte anderer verletzen, unbefugt auf Daten oder Systeme zugreifen, Schadsoftware verbreiten, Zugriffsbeschränkungen umgehen oder den Dienst überlasten. Automatische Begrenzungen können übermäßige Anfragen einschränken. Der Anbieter darf eine Verbindung einschränken oder beenden, soweit dies zur Abwehr von Missbrauch oder Sicherheitsrisiken oder zur Erfüllung einer gesetzlichen Pflicht erforderlich und verhältnismäßig ist.
+
+Unter der auf https://pcp.cx/impressum angegebenen E-Mail-Adresse kannst du Missbrauch melden oder um Überprüfung einer Einschränkung bitten. Nenne möglichst Zeitpunkt und Zeitzone. Lass Zugriffslinks, Passwörter und private Inhalte weg. Dein Recht, dich an eine Behörde oder ein Gericht zu wenden, bleibt unberührt.
+
+8. Haftung
+
+Diese Bedingungen beschränken die Haftung für Vorsatz, grobe Fahrlässigkeit oder Schäden aus der Verletzung von Leben, Körper oder Gesundheit nicht. Das gilt auch für das Verhalten gesetzlicher Vertreter und Erfüllungsgehilfen des Anbieters. Die Haftung aus einer übernommenen Garantie und die zwingende gesetzliche Haftung einschließlich der Produkthaftung bleiben unberührt.
+
+In den übrigen Fällen leichter Fahrlässigkeit haftet der Anbieter für Sach- und Vermögensschäden nur bei Verletzung einer wesentlichen Vertragspflicht. Das ist eine Pflicht, die für die vereinbarte Leistung notwendig ist und auf deren Einhaltung du regelmäßig vertrauen darfst. Dazu gehört etwa, Anfragen nur an die richtige Freigabe weiterzuleiten. In diesem Fall ist die Haftung auf den bei Vertragsschluss vorhersehbaren, für einen solchen Dienst typischen Schaden begrenzt.
+
+9. Verbraucherrechte
+
+Als Verbraucher behältst du alle Rechte, auf die du nach dem anwendbaren Recht nicht verzichten kannst.

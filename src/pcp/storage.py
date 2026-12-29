@@ -438,6 +438,47 @@ CREATE TABLE IF NOT EXISTS grants (
     last_used_at TEXT
 );
 
+CREATE TABLE IF NOT EXISTS chat_requests (
+    request_id TEXT PRIMARY KEY,
+    workspace_id INTEGER NOT NULL REFERENCES workspaces(id) ON DELETE CASCADE,
+    read_grant_id INTEGER NOT NULL REFERENCES grants(id) ON DELETE CASCADE,
+    read_scope TEXT NOT NULL,
+    min_version INTEGER NOT NULL,
+    expires_at REAL NOT NULL,
+    mode TEXT NOT NULL CHECK (mode IN ('url', 'copy')),
+    operation TEXT NOT NULL CHECK (operation IN ('note/add', 'task/add', 'mem/set')),
+    memory_key TEXT NOT NULL,
+    review_id TEXT,
+    base_version INTEGER,
+    review_text TEXT,
+    writer_id INTEGER UNIQUE REFERENCES grants(id) ON DELETE CASCADE,
+    nonce TEXT,
+    program_sha256 TEXT
+);
+
+CREATE TABLE IF NOT EXISTS chat_profiles (
+    request_id TEXT PRIMARY KEY REFERENCES chat_requests(request_id) ON DELETE CASCADE,
+    grant_id INTEGER NOT NULL REFERENCES grants(id) ON DELETE CASCADE,
+    expires REAL NOT NULL,
+    features TEXT NOT NULL,
+    applications TEXT NOT NULL,
+    secret BLOB NOT NULL,
+    snapshot TEXT NOT NULL,
+    source_deadline REAL NOT NULL,
+    files TEXT,
+    mac TEXT,
+    executor TEXT
+);
+
+CREATE TABLE IF NOT EXISTS device_actions (
+    request_id TEXT NOT NULL REFERENCES chat_profiles(request_id) ON DELETE CASCADE,
+    action_id TEXT NOT NULL,
+    digest BLOB NOT NULL,
+    status TEXT NOT NULL CHECK(status IN ('verified','unknown','denied')),
+    state TEXT,
+    PRIMARY KEY(request_id,action_id)
+);
+
 CREATE TABLE IF NOT EXISTS notes (
     workspace_id INTEGER NOT NULL REFERENCES workspaces(id) ON DELETE CASCADE,
     id INTEGER NOT NULL,
@@ -824,7 +865,6 @@ class Storage:
         if protocol_version not in ("0.4", "0.5"):
             raise ValueError(f"Unsupported protocol_version {protocol_version!r}")
         cap = raw_cap or generate_cap()
-        digest = hash_cap(cap)
         prefix = cap[:8]
         now_ts = self.clock()
         now_iso = epoch_to_iso(now_ts)
@@ -874,27 +914,17 @@ class Storage:
         conn = self._connect()
         try:
             conn.execute("BEGIN IMMEDIATE")
-            cur = conn.execute(
-                """
-                INSERT INTO grants (
-                    workspace_id, cap_hash, cap_prefix, label,
-                    protocol_version, modules_json, scope_json,
-                    revoked, expires_at, created_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, 0, ?, ?)
-                """,
-                (
-                    workspace_id,
-                    digest,
-                    prefix,
-                    label,
-                    protocol_version,
-                    json.dumps(list(mod_tuple)),
-                    grant_scope.to_json(),
-                    expires_at,
-                    now_iso,
-                ),
+            gid = self._insert_grant(
+                conn,
+                workspace_id,
+                cap=cap,
+                label=label,
+                protocol_version=protocol_version,
+                modules=mod_tuple,
+                scope=grant_scope,
+                expires_at=expires_at,
+                created_at=now_iso,
             )
-            gid = int(cur.lastrowid)
             conn.execute("COMMIT")
             rec = GrantRecord(
                 id=gid,
@@ -918,6 +948,39 @@ class Storage:
             raise
         finally:
             conn.close()
+
+    @staticmethod
+    def _insert_grant(
+        conn: sqlite3.Connection,
+        workspace_id: int,
+        *,
+        cap: str,
+        label: str,
+        protocol_version: str,
+        modules: tuple[str, ...],
+        scope: GrantScope,
+        expires_at: float | None,
+        created_at: str,
+    ) -> int:
+        """Insert a validated grant within the caller's transaction."""
+        cur = conn.execute(
+            """INSERT INTO grants (
+                workspace_id, cap_hash, cap_prefix, label, protocol_version,
+                modules_json, scope_json, revoked, expires_at, created_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, 0, ?, ?)""",
+            (
+                workspace_id,
+                hash_cap(cap),
+                cap[:8],
+                label,
+                protocol_version,
+                json.dumps(list(modules)),
+                scope.to_json(),
+                expires_at,
+                created_at,
+            ),
+        )
+        return int(cur.lastrowid)
 
     def list_grants(self, workspace_id: int | None = None) -> list[GrantRecord]:
         conn = self._connect()
@@ -1259,6 +1322,28 @@ class Storage:
         short: str | None = None,
     ) -> BatchExecutionOutcome:
         """Finish one execution transaction, including any locked registry lookup."""
+        return self._execute_as(
+            conn,
+            authorize=lambda now: self._lookup_active_grant(
+                conn, cap, now_ts=now, protocol_version=protocol_version
+            ),
+            nonce=nonce,
+            program_bytes=program_bytes,
+            plan=plan,
+            short=short,
+        )
+
+    def _execute_as(
+        self,
+        conn: sqlite3.Connection,
+        *,
+        authorize: Callable[[float], GrantRecord | None],
+        nonce: str,
+        program_bytes: bytes,
+        plan: Plan,
+        short: str | None = None,
+    ) -> BatchExecutionOutcome:
+        """Use the same locked grant check and executor for PCP and owner-confirmed drafts."""
         digest = sha256_bytes(program_bytes)
         use_write_tx = plan.is_mutating and not plan.opts.dry_run
         try:
@@ -1268,7 +1353,7 @@ class Storage:
             now_iso = epoch_to_iso(now_ts)
 
             # Recheck active grant inside the transaction (§6.2 step 2)
-            grant = self._lookup_active_grant(conn, cap, now_ts=now_ts, protocol_version=protocol_version)
+            grant = authorize(now_ts)
             if grant is None:
                 conn.execute("ROLLBACK")
                 return BatchExecutionOutcome(

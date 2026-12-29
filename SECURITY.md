@@ -1,16 +1,16 @@
 # Reporting a security vulnerability
 
-Please email the maintainer privately at the [contact address on pcp.cx](https://pcp.cx/impressum). Use **PCP security report** in the subject. This channel covers the PCP reference server, dashboard, application kit and services on pcp.cx.
+Please email the maintainer privately at the [contact address on pcp.cx](https://pcp.cx/impressum). Use **PCP security report** in the subject. This channel covers Freebotter, the desktop relay, the PCP reference server, dashboard, application kit and services on pcp.cx.
 
 Keep the details out of public issues, discussions and pull requests while we investigate. If you need an encrypted channel, ask for one before sharing sensitive details.
 
 ## What to include
 
-- The affected component, server version and relevant settings.
+- The affected component, app or server version, operating system and relevant settings.
 - What you expected, what happened and who could be affected.
 - Minimal steps to reproduce the issue on a local instance you control, using invented data.
 
-Replace access links, tokens, cookies and personal information with placeholders. A PCP link can grant access or change data. Avoid sending live URLs, full request logs or private workspace content.
+Replace access links, tokens, cookies and personal information with placeholders. A PCP link can grant access or change data. Avoid sending live URLs, full request logs or private workspace content. A copied Freebotter prompt can contain a write link. Stop the share before reporting and redact links and personal content from screenshots.
 
 ## What happens next
 

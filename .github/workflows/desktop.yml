@@ -1,0 +1,122 @@
+name: Build Freebotter
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'desktop/**'
+      - 'src/pcp/**'
+      - 'tests/test_desktop*.py'
+      - 'tests/desktop_*.py'
+      - 'tests/test_writing.py'
+      - 'tests/conftest.py'
+      - 'LICENSE'
+      - 'pyproject.toml'
+      - '.github/workflows/desktop.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            installer: dmg/*.dmg
+            arch: arm64
+          - os: windows-latest
+            installer: nsis/*.exe
+            arch: x64
+          - os: ubuntu-24.04
+            installer: deb/*.deb
+            arch: x64
+    timeout-minutes: 45
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.12'
+          architecture: ${{ matrix.arch }}
+      - name: Install Linux webview dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev patchelf \
+            xvfb xauth openbox xdotool xclip desktop-file-utils libxcb1 libxcb-composite0 libxcb-res0 \
+            python3-gi python3-pil gir1.2-atspi-2.0 at-spi2-core dbus-daemon
+      - run: rustup default stable
+      - run: python -m pip install -e ".[desktop,dev]" playwright
+      - name: Verify the shared desktop implementation
+        run: >-
+          python -m pytest -q -rs --tb=short
+          tests/test_desktop.py tests/test_desktop_relay.py
+          tests/test_desktop_data.py tests/test_desktop_projects.py
+          tests/test_desktop_platforms.py tests/test_desktop_mac.py tests/test_desktop_window_other.py
+          tests/test_desktop_notes.py tests/test_desktop_writer.py tests/test_desktop_session.py
+          tests/test_desktop_computer.py tests/test_desktop_query.py
+          tests/test_desktop_fs.py tests/test_desktop_fs_write.py
+          tests/test_desktop_metrics.py tests/test_desktop_terminal.py
+          tests/test_desktop_commands.py tests/test_desktop_cli.py tests/test_desktop_shell.py
+          tests/test_desktop_collaboration.py
+          tests/test_desktop_prompt_paths.py
+          tests/test_desktop_navigation.py tests/test_desktop_write_qa.py
+          tests/test_desktop_memory.py tests/test_desktop_get.py tests/test_desktop_toolbox.py
+          tests/test_desktop_documents.py
+          tests/test_desktop_installer.py tests/test_desktop_sample.py
+          tests/test_desktop_followup.py tests/test_desktop_prompts.py tests/test_writing.py
+          --basetemp=desktop/ci-fixtures-${{ github.run_id }}
+      - name: Exercise the same desktop UI on every host
+        run: |
+          python -m playwright install chromium
+          python desktop/tests/browser.py
+          python desktop/tests/browser_preview.py
+          python desktop/tests/browser_contrast.py
+          python desktop/tests/links.py
+      - name: Build and verify the sidecar, then bundle the native app
+        run: python desktop/tools/build.py
+      - name: Check the Windows installer payload
+        if: runner.os == 'Windows'
+        run: python desktop/tools/windows_verify.py
+      - name: Install, start and remove the Ubuntu package in a temporary root
+        if: runner.os == 'Linux'
+        run: python desktop/tools/linux_smoke.py desktop/src-tauri/target/release/bundle/deb/*.deb
+      - name: Check native file and folder batches with a private X11 desktop
+        if: runner.os == 'Linux'
+        run: /usr/bin/python3 -B desktop/tests/linux_qa_batch.py desktop/src-tauri/target/release/bundle/deb/*.deb
+      - name: Verify native window and display isolation on a private X11 desktop
+        if: runner.os == 'Linux'
+        run: /usr/bin/python3 -B desktop/tests/linux_qa_capture.py desktop/src-tauri/target/release/bundle/deb/*.deb
+      - name: Exercise capture lifecycle and file shares on macOS with synthetic fixtures
+        if: runner.os == 'macOS'
+        run: |
+          bash desktop/tests/macos_qa_stream.sh
+          python desktop/tests/macos_qa_files.py --owner desktop/src-tauri/target/release/bundle/macos/Freebotter.app/Contents/MacOS/pcp-owner
+      - name: Test the Rust command boundary
+        working-directory: desktop/src-tauri
+        run: cargo test --release --locked
+      - name: Verify the native Mac capture connection without opening the picker
+        if: runner.os == 'macOS'
+        working-directory: desktop/src-tauri
+        run: cargo test --release --locked owner::tests::packaged_owner_pings_capture_bridge -- --ignored --exact
+      - name: Require one native installer and compute its checksum
+        shell: python
+        run: |
+          from pathlib import Path
+          from hashlib import file_digest
+          installer, = Path("desktop/src-tauri/target/release/bundle").glob("${{ matrix.installer }}")
+          with installer.open("rb") as stream:
+              digest = file_digest(stream, "sha256").hexdigest()
+          installer.with_name("SHA256SUMS").write_bytes(f"{digest}  {installer.name}\n".encode())
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: Freebotter-test-${{ runner.os }}-${{ runner.arch }}
+          path: |
+            desktop/src-tauri/target/release/bundle/${{ matrix.installer }}
+            desktop/src-tauri/target/release/bundle/*/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 7

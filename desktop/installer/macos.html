@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Freebotter for Mac</title>
+<!-- Export the 672 × 396 viewport after document.fonts.ready at 1× and 2×.
+     The two icons and their localized labels belong to Finder. -->
+<style>
+  @font-face { font-family: Bodoni; src: url(../ui/fonts/BodoniModa_700Bold.woff); font-weight: 700 }
+  @font-face { font-family: Inter; src: url(../ui/fonts/Inter_400Regular.woff) }
+  :root { background: #f8f2e5; color: #151512; --red: #e33513 }
+  body { margin: 0; width: 672px; height: 396px; position: relative; overflow: hidden }
+  h1 {
+    display: flex; align-items: center; gap: 22px; margin: 0 42px; padding-top: 37px;
+    font: 700 54px/1.2 Bodoni; letter-spacing: -2.5px;
+  }
+  .rule { display: flex; align-items: center; flex: 1 }
+  .rule::before, .rule::after { content: ''; background: currentColor }
+  .rule::before { flex: 1; height: 1px }
+  .rule::after {
+    width: 16px; height: 20px; color: var(--red);
+    clip-path: polygon(50% 0, 60% 41%, 100% 50%, 60% 59%, 50% 100%, 40% 59%, 0 50%, 40% 41%);
+  }
+  .rule:last-child { transform: scaleX(-1) }
+  p { margin: 13px 0 0; text-align: center; font: 18px/1.5 Inter; letter-spacing: -.3px }
+  svg { position: absolute; left: 248px; top: 202px; color: var(--red) }
+</style>
+<body>
+  <h1><span class="rule"></span>Freebotter<span class="rule"></span></h1>
+  <p>Drag Freebotter to Applications.</p>
+  <svg width="176" height="70" viewBox="0 0 176 70" fill="none" aria-hidden="true">
+    <path d="M7 42 Q83 -5 163 42" stroke="currentColor" stroke-width="3.5" stroke-dasharray="7 9" stroke-linecap="round"/>
+    <path d="M148 19 L172 47 L135 42 L156 37Z" fill="currentColor"/>
+  </svg>
+</body>
+</html>

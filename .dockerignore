@@ -4,6 +4,7 @@
 !README.md
 !LICENSE
 !src/pcp/**/*.py
+!src/pcp/writing/english.txt
 !src/pcp/applications/**/manifest.yaml
 !src/pcp/cockpit/static/*.css
 !src/pcp/cockpit/static/*.js

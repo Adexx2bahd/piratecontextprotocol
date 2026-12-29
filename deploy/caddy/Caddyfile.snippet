@@ -1,6 +1,6 @@
 	# PCP 0.5 Basic (+ 0.4 compat) + NBL 0.1 Server + /g/ handover redirects (Docker network "pcp", upstream pcp-server:8765).
 	# IMPORTANT: Use `handle` (NOT `handle_path`) so raw_path bytes (%2F--%2F, %252F) are forwarded verbatim (H04).
-	# Capability URLs live in /pcp/0.{4,5}/{cap}/... and /g/<token>/<b64>, so skip access logging for @pcp.
+	# Capability URLs live in /pcp/0.{4,5}/{cap}/..., /pcp/chat/v1/* and /g/<token>/<b64>, so skip access logging for @pcp.
 	@pcp path /pcp /pcp/* /g/*
 	log_skip @pcp
 	handle @pcp {
@@ -21,4 +21,16 @@
 	#         header_up -Authorization
 	#         header_up X-Forwarded-For {remote_host}
 	#     }
+	# }
+
+	# Optional Desktop relay. Enable the desktop Compose profile first.
+	# @pcpDesktop path /desk/v1/* /desk/v2/*
+	# log_skip @pcpDesktop
+	# handle @pcpDesktop {
+	# 	reverse_proxy pcp-desktop-relay:8794 {
+	# 		header_up -Cookie
+	# 		header_up -Authorization
+	# 		header_up -X-PCP-Internal
+	# 		header_up X-Forwarded-For {remote_host}
+	# 	}
 	# }

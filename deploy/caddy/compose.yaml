@@ -66,6 +66,46 @@ services:
       start_period: 5s
       retries: 3
 
+  desktop:
+    profiles: ["desktop"]
+    image: pcp-server:0.5.10
+    container_name: pcp-desktop-relay
+    user: "1000:1000"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    mem_limit: 512m
+    pids_limit: 48
+    cpus: 1.0
+    init: true
+    networks: [private]
+    logging:
+      driver: "none"
+    environment:
+      PCP_DESKTOP_ORIGIN: "${PCP_DESKTOP_ORIGIN:-https://pcp.example.com}"
+      FORWARDED_ALLOW_IPS: "${PCP_PROXY_CIDR:-127.0.0.1}"
+    command:
+      - python
+      - -m
+      - uvicorn
+      - pcp.desktop_relay:desktop_relay
+      - --factory
+      - --workers=1
+      - --host=0.0.0.0
+      - --port=8794
+      - --ws-max-size=18874368
+      - --ws-max-queue=1
+      - --ws-per-message-deflate=false
+      - --no-access-log
+      - --log-level=warning
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8794/healthz', timeout=3).close()"]
+      interval: 20s
+      timeout: 5s
+      start_period: 5s
+      retries: 3
+
 networks:
   outbound: {}
   private:

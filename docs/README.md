@@ -2,6 +2,12 @@
 
 For a first read, open the [agent quickstart](https://pcp.cx/pcp). To run your own node, use the [source checkout](../README.md#quickstart) or the [Docker guide](deployment/docker.md).
 
+## Work with a webchat
+
+- [How Freebotter works](../desktop/README.md) follows a chatbot request from a temporary link to your desktop. The [user guide](freebotter/README.md) covers sharing notes, files and screen images, computer search and terminal sessions. See the [desktop relay](applications/desktop-relay.md) for self-hosting and the [memory experiments](../experiments/memory/README.md) for retrieval tests.
+- [Free webchat](applications/webchat.md) covers the single start link, offline context copy and confirmed notes, tasks and memory updates.
+- [Experimental English writing](applications/writing.md) lets a reader compose and resume a draft through links.
+
 ## Build and operate a node
 
 - [Temporary workspaces](../experiments/temporary-workspaces/README.md) give visitors a separate text workspace with two access links for an hour.
@@ -33,6 +39,7 @@ The [interaction levels](compatibility/agent-compatibility-levels.md) describe w
 
 | What was tested | Evidence |
 | --- | --- |
+| Desktop memory suggestions, reopened folders, receipts and cross-platform checks | [Freebotter 0.7.0](field-studies/freebotter-2026-12-29.md) |
 | An owner reuses a mapping after the source data changes and compares both links | [Backlog MCP snapshots](field-studies/mcp-backlog-2026-12-22.md) |
 | A second agent retrieves a registered program | [Grok and Claude](field-studies/cross-agent-registry-test.md) |
 | Two independent browser sessions negotiate in one workspace | [Codex pair](field-studies/browser-pair-2026-12-21.md) |

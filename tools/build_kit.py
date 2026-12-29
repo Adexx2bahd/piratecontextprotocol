@@ -102,7 +102,10 @@ def validate_wheel(wheel):
                 ".webp",
             }
             if not name.startswith("pcp/") or not (
-                file.suffix == ".py" or file.name == "manifest.yaml" or asset
+                file.suffix == ".py"
+                or file.name == "manifest.yaml"
+                or name == "pcp/writing/english.txt"
+                or asset
             ):
                 raise ValueError(f"Unexpected wheel member: {name}")
 

@@ -13,6 +13,7 @@ license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.11"
 dependencies = [
+    "cryptography>=43",
     "fastapi>=0.115.0,<1.0.0",
     "argon2-cffi>=23.1,<26",
     "PyYAML>=6,<7",
@@ -28,9 +29,27 @@ Documentation = "https://pcp.cx/try"
 Author = "https://thomheinrich.com/"
 
 [project.optional-dependencies]
+desktop = [
+    "defusedxml>=0.7.1,<1",
+    "psutil>=7.2.2,<7.3",
+    "certifi>=2025.1",
+    "pillow>=12,<14",
+    "pypdf>=6,<9",
+    "mss>=10.2,<12",
+    "dbus-next>=0.2.3,<0.3; sys_platform == 'linux'",
+    "pyinstaller>=6.15,<7",
+    "ds-store==1.3.4; sys_platform == 'darwin'",
+    "mac-alias==2.2.4; sys_platform == 'darwin'",
+]
 dev = [
+    "defusedxml>=0.7.1,<1",
+    "psutil>=7.2.2,<7.3",
     "pytest>=8.3.0,<9.0.0",
     "httpx>=0.27.0,<1.0.0",
+    "pillow>=12,<14",
+    "pypdf>=6,<9",
+    "mss>=10.2,<12",
+    "certifi>=2025.1",
 ]
 
 [project.scripts]
@@ -46,7 +65,7 @@ exclude = [
 [tool.hatch.build.targets.wheel]
 sources = ["src"]
 include = [
-    "/src/pcp/**/*.py",
+    "/src/pcp/**/*.py", "/src/pcp/writing/*.txt",
     "/src/pcp/applications/**/manifest.yaml",
     "/src/pcp/cockpit/static/*.css",
     "/src/pcp/cockpit/static/*.html",
@@ -61,6 +80,15 @@ include = [
 include = [
     "/README.md", "/LICENSE", "/CHANGELOG.md", "/CONTRIBUTING.md", "/SECURITY.md",
     "/pyproject.toml", "/Dockerfile", "/compose.yaml", "/.dockerignore", "/.gitignore", "/.gitattributes",
+    "/desktop/README.md", "/desktop/legal/*.txt", "/desktop/tools/*.py", "/desktop/tests/*.py", "/desktop/ui/*.js",
+    "/desktop/tests/*.swift", "/desktop/tests/*.sh", "/desktop/tests/preview.js",
+    "/desktop/models/blink.q4", "/experiments/memory/*.tsv",
+    "/desktop/installer/*.png", "/desktop/installer/*.html",
+    "/desktop/ui/*.html", "/desktop/ui/*.svg", "/desktop/ui/*.webp", "/desktop/ui/*.css",
+    "/desktop/ui/fonts/*.woff", "/desktop/ui/fonts/*.ttf", "/desktop/ui/fonts/*OFL.txt", "/desktop/src-tauri/Cargo.toml",
+    "/desktop/src-tauri/Cargo.lock", "/desktop/src-tauri/src/*.rs", "/desktop/src-tauri/build.rs",
+    "/desktop/src-tauri/tauri*.json", "/desktop/src-tauri/Info.plist", "/desktop/native/*.swift", "/desktop/src-tauri/icons/*", "/.github/workflows/desktop.yml",
+    "/desktop/src-tauri/.gitignore",
     "/assets/Freebotter-README.jpg", "/assets/Freebotter-GitHub-Evergreen.png",
     "/assets/PCP-README-Banner.png", "/assets/PCP-Dashboard.png", "/assets/PCP-API-Section.png",
     "/assets/PCP-Architecture.svg", "/assets/PCP-Architecture-mobile.svg",
@@ -69,7 +97,7 @@ include = [
     "/assets/release.svg", "/assets/download.svg",
     "/assets/website.svg", "/assets/quickstart.svg", "/assets/specification.svg", "/assets/contribute.svg",
     "/deploy/caddy/compose.yaml", "/deploy/caddy/Caddyfile.snippet",
-    "/src/pcp/**/*.py", "/src/pcp/applications/**/manifest.yaml",
+    "/src/pcp/**/*.py", "/src/pcp/writing/*.txt", "/src/pcp/applications/**/manifest.yaml",
     "/src/pcp/cockpit/static/*.css",
     "/src/pcp/cockpit/static/*.html",
     "/src/pcp/cockpit/static/*.js",
@@ -77,6 +105,8 @@ include = [
     "/src/pcp/cockpit/static/*.webp",
     "/src/pcp/cockpit/static/*.woff", "/src/pcp/cockpit/static/*-OFL.txt",
     "/docs/README.md", "/docs/roadmap-ideas.md", "/docs/applications/*.md",
+    "/docs/freebotter/README.md", "/docs/freebotter/FileShare-083.png", "/docs/freebotter/Memory-083.png",
+    "/docs/freebotter/Read.svg", "/docs/freebotter/Read-mobile.svg",
     "/docs/compatibility/*.md", "/docs/deployment/*.md", "/docs/specification/*.md",
     "/docs/field-studies/*.md", "/docs/field-studies/*-2026-12-21.json",
     "/examples/README.md", "/examples/service_worker.py", "/examples/*/manifest.yaml", "/examples/*/handlers.py",
@@ -88,7 +118,7 @@ include = [
     "/experiments/paired-nodes/buyer.json", "/experiments/paired-nodes/dispatch.json",
     "/kit/*.py", "/kit/*.md", "/kit/manifest.schema.json", "/kit/Dockerfile",
     "/tests/*.py", "/tests/fixtures/rev4/baseline/vectors.json", "/tests/fixtures/rev4/cases/wire/*",
-    "/tools/build_kit.py", "/tools/check_release.py",
+    "/tools/build_writing.py", "/tools/build_kit.py", "/tools/check_release.py",
 ]
 
 [tool.ruff]

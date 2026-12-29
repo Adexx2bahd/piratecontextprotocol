@@ -79,6 +79,13 @@ class WebAdmin:
         self.headers["Content-Security-Policy"] = csp.replace(
             "connect-src 'self'", "connect-src 'self' ws" + link_origin()[4:] + "/link/files/v1"
         )
+        if cfg.public_base_origin:
+            origin = urlsplit(cfg.public_base_origin)
+            if origin.scheme in ("https", "http") and origin.hostname:
+                scheme = "wss" if origin.scheme == "https" else "ws"
+                self.headers["Content-Security-Policy"] = self.headers["Content-Security-Policy"].replace(
+                    "connect-src 'self'", f"connect-src 'self' {scheme}://{origin.netloc}/pcp/chat/v1/connect"
+                )
         self.owner = Owner(store.db_path, store.clock)
         self.cockpit = make_cockpit(cfg, store, protected=True)
         self.attempts = deque()

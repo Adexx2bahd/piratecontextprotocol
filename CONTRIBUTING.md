@@ -10,17 +10,39 @@ Use Python 3.11 or newer. From a clean checkout with uv on your path, run the fo
 uv venv .venv --python 3.12
 uv pip install --python .venv/bin/python -e '.[dev]'
 .venv/bin/python -m pytest -q
-uvx ruff@0.17.8 check src tests tools kit experiments examples
-uvx ruff@0.17.8 format --check src tests tools kit experiments examples
+uvx ruff@0.17.8 check src tests tools kit experiments examples desktop/tools desktop/tests
+uvx ruff@0.17.8 format --check src tests tools kit experiments examples desktop/tools desktop/tests
 ```
 
 The suite runs against synthetic grants in temporary databases. The Rev. 4 cases in `tests/fixtures/rev4` include 90 parser vectors and 14 HTML or Markdown bodies. Set `PCP_KIT_ROOT` only to compare against another complete copy. Pandoc enables an additional plain-text rendering check if installed.
 
 Keep new examples reproducible with a local node. Explain the behavior before and after the change, add a focused test and update the [relevant guide](docs/README.md). Run examples only with synthetic data. Remove capability URLs, contact profiles and private contents from screenshots or reports. A single browser trial can support an observation about that client and mode.
 
-## Check a release locally
+## Desktop changes
+
+Develop the shared Tauri interface under `desktop/ui` and the session and reader behavior in `pcp.desktop`. Keep file and memory rules in `pcp.desktop_data`. The Rust host owns native dialogs, clipboard and private child-process pipes. Keep shared capture and permission checks in `pcp.desktop_screen`. Window adapters use the same local selection, preview and read interface. Only the macOS window helper requires Swift. Each platform uses the same desktop protocol and the same user interface. Add new functionality to that shared path and cover it in the common test matrix.
+
+In an activated development environment, install the desktop dependencies and run the browser checks.
 
 ```sh
+uv pip install -e '.[desktop,dev]' playwright
+python -m playwright install chromium
+python desktop/tests/browser.py
+python desktop/tests/browser_preview.py
+python desktop/tests/browser_contrast.py
+python desktop/tests/links.py
+```
+
+The [desktop workflow](.github/workflows/desktop.yml) runs the shared tests, browser checks, packaging and Rust checks for each target. Use the [desktop guide](desktop/README.md#build-from-source) to build the installer for the current host. Use a disposable workspace and a test display. Never point automated capture tests at a personal desktop.
+
+Keep installer outputs, local profiles, screen recordings, signing credentials and build directories out of commits. Freebotter uses its own version in the Tauri configuration, Rust manifest and lockfile. A desktop version change does not require changing the PCP server version.
+
+## Check a release locally
+
+Run the checkout check after staging the intended files. It checks tracked paths and local documentation links. Review the diff for private content as well, since filenames alone cannot identify credentials.
+
+```sh
+.venv/bin/python tools/check_release.py --checkout
 uv build --out-dir dist
 .venv/bin/python tools/build_kit.py --out dist
 .venv/bin/python tools/check_release.py dist

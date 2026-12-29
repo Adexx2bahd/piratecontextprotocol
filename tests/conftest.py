@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import pytest
 from fastapi.testclient import TestClient
@@ -74,3 +75,15 @@ def pcp_env(tmp_path: Path, clock: ManualClock):
             "base2": f"/0.4/{rw2_cap}",
             "ro_base": f"/0.4/{ro_cap}",
         }
+
+
+@pytest.fixture
+def desktop_tree_dir(tmp_path):
+    """Keep simulated drives outside system temp areas that real sharing always excludes."""
+    resolved = tmp_path.resolve()
+    restricted = {"dev", "proc", "sys", "run", "private", "appdata"}
+    if any(part.casefold() in restricted for part in resolved.parts):
+        with TemporaryDirectory(prefix="pcp-fixture-", dir=Path.cwd()) as visible:
+            yield Path(visible).resolve()
+    else:
+        yield resolved

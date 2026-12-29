@@ -24,6 +24,8 @@ from starlette.responses import JSONResponse, PlainTextResponse, Response
 from starlette.types import Receive, Scope, Send
 
 from pcp import NBL_VERSION, PCP_LEGACY_VERSION, PCP_VERSION, __version__, usage
+from pcp.chat_profile import PREFIX as CHAT_PREFIX
+from pcp.chat_web import ChatWeb
 from pcp.config import Settings
 from pcp.handover import (
     READER_NOTICE,
@@ -287,6 +289,7 @@ class PCPApplication:
     ) -> None:
         self.settings = settings
         self.storage = storage
+        self.chat_web = ChatWeb(storage, settings)
         self.traffic = Traffic(storage.clock)
         self.publish_metrics = False
         self.admin = None
@@ -450,6 +453,10 @@ class PCPApplication:
                     await send({"type": "lifespan.shutdown.complete"})
                     return
             return
+
+        # Separate optional profile with a one-shot executor. Never log its private paths.
+        if scope["type"] in ("http", "websocket") and scope["path"].startswith(CHAT_PREFIX + "/"):
+            return await self.chat_web(scope, receive, send)
 
         if scope["type"] != "http":
             return

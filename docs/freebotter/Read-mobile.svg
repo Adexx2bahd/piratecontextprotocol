@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="356" viewBox="0 0 380 356" role="img" aria-labelledby="title desc">
+  <title id="title">Reading a shared file</title>
+  <desc id="desc">Freebotter opens the connection. The chat asks the relay for a page. Freebotter checks access and returns a text preview through the relay.</desc>
+  <defs>
+    <style>
+      text{font-family:Arial,Helvetica,sans-serif;font-size:14px;fill:#fff4df;text-anchor:middle}
+      .key{font:700 12px 'Courier New',monospace;letter-spacing:1px;fill:#ff7855}
+      .actor{font-size:16px;font-weight:bold}
+      .box{fill:#232321;stroke:#55524b}
+      .guide{stroke:#706b60;stroke-dasharray:4 6}
+      .req,.resp{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+      .req{stroke:#ff7855}
+      .resp{stroke:#fff4df}
+      .action{fill:#ff8868}
+    </style>
+  </defs>
+  <rect width="380" height="356" rx="12" fill="#141412"/>
+  <path d="M22 14q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9" fill="#ff6946"/>
+  <text class="key" x="92" y="27">FILE PREVIEW</text>
+  <path d="M156 23h56" stroke="#514d43"/>
+  <text class="key" x="295" y="27">READ ONLY · 5 MIN</text>
+  <g class="box">
+    <rect x="10" y="44" width="100" height="42" rx="7"/>
+    <rect x="140" y="44" width="100" height="42" rx="7"/>
+    <rect x="270" y="44" width="100" height="42" rx="7"/>
+  </g>
+  <text class="actor" x="60" y="71">AI chat</text>
+  <text class="actor" x="190" y="71">PCP relay</text>
+  <text class="actor" x="320" y="71">Freebotter</text>
+  <path class="guide" d="M60 86v222M190 86v222M320 86v222"/>
+  <text x="255" y="110" class="action">Opens socket</text>
+  <path class="req" d="M320 122H190l8-5m-8 5 8 5"/>
+  <text x="125" y="146" class="action">HTTPS GET</text>
+  <path class="req" d="M60 158H190l-8-5m8 5-8 5"/>
+  <text x="255" y="182" class="action">Requests view</text>
+  <path class="req" d="M190 194H320l-8-5m8 5-8 5"/>
+  <rect x="266" y="207" width="108" height="28" rx="14" fill="#39241e" stroke="#8e4835"/>
+  <text x="320" y="226" class="action">Checks access</text>
+  <text x="255" y="256">Text and links</text>
+  <path class="resp" d="M320 268H190l8-5m-8 5 8 5"/>
+  <text x="125" y="295">Markdown</text>
+  <path class="resp" d="M190 307H60l8-5m-8 5 8 5"/>
+  <text x="60" y="336" font-weight="bold">File preview</text>
+</svg>

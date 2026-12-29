@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Freebotter</title>
+    <link rel="stylesheet" href="app.css" />
+    <link rel="stylesheet" href="desktop.css" />
+    <link rel="stylesheet" href="file-browser.css" />
+    <script src="i18n.js" defer></script>
+    <script src="forms-strings.js" defer></script>
+    <script src="workspace-strings.js" defer></script>
+    <script src="error-strings.js" defer></script>
+    <script src="section-tours.js" defer></script>
+    <script src="guide.js" defer></script>
+    <script src="file-browser.js" defer></script>
+    <script src="navigation.js" defer></script>
+    <script src="workspace.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg class="sail" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M11 1 2.5 15H11zM13 5v10h9zM1 17h22l-5 5H6z" /></svg
+        >Freebotter
+        <button
+          class="beta"
+          data-do="beta"
+          data-label="About Freebotter beta"
+          aria-label="About Freebotter beta"
+        >
+          beta
+        </button>
+      </div>
+      <div class="bar">
+        <span id="status" role="status" data-text="Starting…">Starting…</span>
+        <div id="language-slot"></div>
+        <button
+          id="tour-replay"
+          class="question"
+          type="button"
+          data-label="Start tour"
+          data-do="tour"
+          title="Start tour"
+          hidden
+        >
+          ?
+        </button>
+        <button
+          class="icon"
+          data-do="palette"
+          data-label="Search commands"
+          title="Search commands"
+          aria-label="Search commands"
+          data-icon="search"
+          hidden
+        ></button>
+        <button
+          class="icon"
+          data-do="settings"
+          data-label="Settings"
+          title="Settings"
+          aria-label="Settings"
+          data-icon="settings"
+          hidden
+        ></button>
+      </div>
+    </header>
+    <main>
+      <section id="welcome" hidden></section>
+      <section id="controls" data-label="Content to share" aria-label="Content to share" hidden>
+        <nav id="sources" data-label="Workspace" aria-label="Workspace"></nav>
+        <section id="workspace" aria-labelledby="section-title"></section>
+      </section>
+      <section id="live" aria-labelledby="title" hidden></section>
+    </main>
+    <footer id="footer" hidden></footer>
+    <dialog id="dialog" aria-labelledby="modal-heading"></dialog>
+    <dialog id="coach" aria-labelledby="coach-title" aria-describedby="coach-body"></dialog>
+    <div id="toast" role="status" hidden></div>
+    <div id="working" role="status" data-text="Preparing…" hidden>Preparing…</div>
+  </body>
+</html>

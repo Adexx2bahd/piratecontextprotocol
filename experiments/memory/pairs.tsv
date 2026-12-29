@@ -1,0 +1,37 @@
+group	anchor	target	distractor
+cross	Eine Ferienwohnung in Wien für das Wochenende finden.	Our apartment rental in Vienna is confirmed for Saturday and Sunday.	Der Zug aus Wien verkehrt wegen Bauarbeiten am Wochenende später.
+cross	Was essen wir beim Frühstück?	Breakfast includes oats, fruit and coffee.	Der Empfang zum Abendessen beginnt im Innenhof.
+cross	Reisekosten abrechnen und Belege einreichen.	Claim travel expenses by sending receipts to accounting.	Bei der Besprechung wurden die Gehaltsstufen abgezeichnet.
+cross	Die Lieferung an unsere neue Adresse verzögert sich.	Parcel tracking shows a delay with the shipment to our new address.	Unser neues Haus bekommt im April eine Wärmepumpe.
+cross	The train to Lyon leaves shortly before sunrise.	Abfahrt am Bahnhof nach Lyon um 5 Uhr, Gleis neun.	Der Kongress in Lyon beginnt mit einer Videoansprache.
+cross	Die Website soll auch für blinde Besucher gut benutzbar sein.	Accessibility review covers screen reader support and keyboard navigation on the website.	Website images may need stronger compression.
+cross	Kannst du beim Kundendienst anrufen?	Customer support is available by phone on weekday mornings.	Der Dienstplan für nächste Woche steht noch aus.
+cross	I need to return a defective pair of shoes.	Rückgabe der kaputten Schuhe ist mit Kassenzettel im Laden möglich.	Rücksendungen defekter Kameras an die Werkstatt schicken.
+cross	Die Kinder haben nächste Woche schulfrei.	School vacation starts next Monday. Arrange childcare.	Der Chor probt nächste Woche im Kulturhaus.
+cross	A new laptop battery would be useful.	Der Akku vom Notebook lässt sich kostengünstig austauschen.	Keyboard shortcuts for the laptop are listed in the handbook.
+cross	Wie war die Mietwagenbuchung für unseren Urlaub?	Rental car pickup at the airport after landing, bring your driving licence.	Die Urlaubsbilder sind bereits im Fotoalbum.
+cross	Meeting notes on the new hiring process.	Im Bewerbungsgespräch prüfen wir künftig die Fähigkeiten der Kandidaten anhand eines Beispiels.	Meeting notes on the planned store windows.
+topic	Find a place to sleep during the business trip.	A quiet hotel room close to the convention center is booked for two nights.	The annual business report is due before the trip.
+topic	Bitte morgen die Blumen versorgen.	Die Pflanzen auf dem Balkon brauchen abends Wasser.	Morgen werden die Reiseunterlagen ausgedruckt.
+topic	I prefer meals without meat or fish.	Choose the vegetarian menu with grilled vegetables and lentils.	The fish tank in the lobby is maintained by an outside company.
+topic	Unsere Sicherungskopien sind zu alt.	Den automatischen Backup für die Festplatte jeden Abend ausführen.	Die älteren Papierakten können ins Archiv.
+topic	The application takes too long to start.	Performance profiling points to a slow launch caused by loading thumbnails.	The application form for the scholarship is available in English.
+topic	Wie hoch ist der Preisnachlass bei jährlicher Zahlung?	Zwölf Monate im Voraus zahlen bringt zehn Prozent Rabatt.	Die jährliche Inventur findet im Oktober statt.
+topic	Should we bring umbrellas for the weekend hike?	The mountain weather forecast predicts heavy rain and wind.	Umbrella stands for the office were delivered this morning.
+topic	Das Teleskop ist bereit für die Nacht.	Für die Beobachtung der Sterne eignet sich ein wolkenloser Himmel.	Der Nachtbus fährt wieder ab Mitternacht.
+topic	The dog has stopped eating and seems unwell.	An appointment at the veterinary clinic is booked for the sick puppy.	The dog park will be closed for the summer.
+topic	The publishing date for the novel is approaching.	The author must send the manuscript to the editor before the book goes to print.	Our next date is at a small bookstore.
+topic	Den Garten für den Winter vorbereiten.	Vor dem Frost die Beete schützen und Kübelpflanzen nach drinnen holen.	Für den Winter sind neue Skier bestellt.
+topic	The hard drive is running out of space.	Large video archives occupy most of the available disk storage.	Driving to the airport is faster after midnight.
+reference	The final release review is tracked as DV-8291.	DV-8291 closed after testing on three platforms.	The tentative release review for DV-8292 has been rescheduled.
+reference	Die Lieferbestätigung steht in Auftrag TA-C84.	TA-C84 wurde am Montag zugestellt und quittiert.	Auftrag TA-C48 hat noch keine Lieferbestätigung.
+reference	Project Northwind has an open budget question.	Northwind received final spending approval on Thursday.	Project Southwind also has an open budget question.
+reference	Please collect the allergy information for guest Luma.	Luma avoids all nuts and carries emergency medication.	Guest Lua has no known allergy.
+reference	Die Übersetzung für die Broschüre ist bei Saffran in Arbeit.	Saffran hat die deutsche Fassung fertiggestellt.	Safran verfeinert das Risotto im Kochbuch.
+reference	See the invoice with number 84023719.	Payment 84023719 was reconciled on the last banking day.	The invoice with number 84023791 was cancelled.
+reference	Follow up with the owner of the Hawthorn workspace.	Hawthorn belongs to Malika and has a reserved room upstairs.	The workspace owner handbook has a new cover.
+reference	The spring schedule is published under #pollenweek.	#pollenweek First session at ten in the main hall.	The spring schedule for the chess tournament will be published soon.
+reference	Wann ist unser Termin im Atelier Elsterblau?	Elsterblau erwartet uns am Freitag um neun mit allen Skizzen.	Ein neuer Termin im Atelier Waldgrün wurde bestätigt.
+reference	Store the proposal in the Bergen housing file BX/71A.	Document BX/71A includes the signed approval and the actual move-in date.	Proposal BX/71B has not been signed yet.
+reference	Antrag M9K72 betrifft die Renovierung der Sporthalle.	Für M9K72 ist der Zuschuss inzwischen bewilligt worden.	Die Renovierung der Sporthalle aus Antrag M9K27 bleibt offen.
+reference	The web launch ticket is called Sunset-Tango.	Sunset-Tango moved into final QA. DNS approval is still pending.	The web launch ticket for Sunrise-Tango is complete.

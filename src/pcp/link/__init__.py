@@ -14,7 +14,8 @@ LIMIT = 32768
 MAX_FILES = 12
 MAX_TTL = 600
 CAP = r"[A-Za-z0-9_-]{22}"
-ENTRY = re.compile(rf"/0\.4/({CAP})(?:/s/[A-Za-z0-9_-]{{16}})?(/help)?")
+BASE = rf"/0\.4/({CAP})(?:/s/[A-Za-z0-9_-]{{16}})?"
+ENTRY = re.compile(BASE + r"(/help)?")
 SUFFIXES = (".txt", ".md", ".csv", ".tsv", ".json", ".rst", ".yaml", ".yml", ".toml", ".py", ".js", ".ts")
 MODULES = ["core.read", "link.snapshot"]
 

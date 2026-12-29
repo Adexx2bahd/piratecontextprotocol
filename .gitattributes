@@ -4,4 +4,9 @@ tests/fixtures/rev4/** -text
 *.sh text eol=lf
 *.webp binary
 *.woff binary
+*.q4 binary
+experiments/memory/*.tsv text eol=lf
 src/pcp/cockpit/static/*-OFL.txt -text whitespace=-blank-at-eol
+desktop/ui/fonts/*-OFL.txt -text whitespace=-blank-at-eol,-blank-at-eof
+desktop/legal/*.txt text eol=lf
+LICENSE text eol=lf

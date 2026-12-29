@@ -35,8 +35,9 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install uv==0.12.9 ruff==0.17.8
-      - run: ruff check src tests tools kit experiments examples
-      - run: ruff format --check src tests tools kit experiments examples
+      - run: python tools/check_release.py --checkout
+      - run: ruff check src tests tools kit experiments examples desktop/tools desktop/tests
+      - run: ruff format --check src tests tools kit experiments examples desktop/tools desktop/tests
       - name: Compare the wheel built from the source archive with the kit
         run: |
           uv build --out-dir dist

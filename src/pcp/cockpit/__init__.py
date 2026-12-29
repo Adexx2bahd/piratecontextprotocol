@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import re
 import sqlite3
 import time
 from contextlib import asynccontextmanager, closing
@@ -13,11 +14,14 @@ import uvicorn
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
+from starlette.routing import Mount
+from starlette.types import ASGIApp
 
 from pcp.app import create_app
 from pcp.applications.manifest import RESERVED, operation_program
 from pcp.cockpit.account import ADMIN_PATH, Owner
 from pcp.cockpit.applications import add_app_routes
+from pcp.cockpit.chat import add_chat_routes
 from pcp.cockpit.links import add_link_routes
 from pcp.cockpit.status import add_status_routes
 from pcp.config import Settings
@@ -68,6 +72,7 @@ def _grant_data(grant: GrantRecord, now: float) -> dict:
         "revokedAt": grant.revoked_at,
         "ops": grant.allowed_registry().op_names(),
         "application": grant.scope.app.id if grant.scope.app else None,
+        "fields": grant.scope.app.fields if grant.scope.app else [],
         "example": operation_program(
             grant.allowed_registry(),
             grant.application.manifest.operation,
@@ -171,6 +176,14 @@ def _display(value: object) -> str:
     return str(value)
 
 
+def _mount_pcp(app: FastAPI, path: str, listener: ASGIApp) -> None:
+    # Starlette matches the decoded path. Its catch-all normally excludes LF,
+    # so a valid NBL %0A would never reach PCP's raw_path parser.
+    route = Mount(path, app=listener)
+    route.path_regex = re.compile(route.path_regex.pattern, route.path_regex.flags | re.DOTALL)
+    app.router.routes.append(route)
+
+
 def make_cockpit(
     cfg: Settings, store: Storage, *, demo_keys: dict[int, str] | None = None, protected: bool = False
 ) -> FastAPI:
@@ -208,7 +221,7 @@ def make_cockpit(
                 )
             await example(scope, receive, send)
 
-        app.mount("/demo", sample)
+        _mount_pcp(app, "/demo", sample)
 
     app.mount("/_assets", StaticFiles(directory=STATIC), name="assets")
     api = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
@@ -236,6 +249,7 @@ def make_cockpit(
         return ws
 
     add_link_routes(api, store, cfg, workspace)
+    add_chat_routes(api, store, cfg, workspace, demo=demo_keys is not None)
     add_app_routes(api, store, demo=demo_keys is not None)
 
     @api.get("/state")
@@ -362,7 +376,7 @@ def make_cockpit(
     # Let the browser use the real local dispatch, even without a second process.
     listener = create_app(cfg, storage=store)
     add_status_routes(api, cfg, store, listener.traffic, demo_keys is not None)
-    app.mount("/", listener)
+    _mount_pcp(app, "/", listener)
     return app
 
 
@@ -410,7 +424,7 @@ def owner_listener(cfg: Settings, store: Storage, *, require_admin: bool = False
     def index():
         return RedirectResponse(ADMIN_PATH + "/", status_code=303)
 
-    app.mount("/", create_app(cfg, storage=store))
+    _mount_pcp(app, "/", create_app(cfg, storage=store))
     return app
 
 

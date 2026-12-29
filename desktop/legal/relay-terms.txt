@@ -1,0 +1,53 @@
+Freebotter Relay Terms
+
+Version 2026-12-28.1
+
+1. A free, optional service
+
+Thomas “Thom” Heinrich provides the pcp.cx relay for Freebotter as a free beta service. Provider details and contact information are available at https://pcp.cx/impressum.
+
+These terms apply only to the pcp.cx relay for Freebotter. Using the relay is voluntary and independent of the desktop app’s MIT License. You can use the app locally or choose another server without accepting these terms. Other servers and the separate public tests on pcp.cx have their own rules.
+
+2. Starting a share
+
+You can read and save these terms before accepting them. Your agreement covers shares you start with this version of the terms. Accepting the terms alone gives nobody access to your device. You choose what to share and which permissions to grant. Check the time limit before starting each session.
+
+For ordinary shares, choose 5, 15, 30 or 60 minutes. A share that includes a window or display lasts at most 5 minutes. “Share computer” and “Terminal” sessions also last at most 5 minutes.
+
+3. What the relay can see
+
+The relay forwards requests to Freebotter on your device and returns the replies. It temporarily processes the data in transit and can see the contents. Depending on your selection, these can include notes, files, names, screen images, diagnostic results, search terms and instructions to make changes.
+
+Share only material you are entitled to disclose. Check the selection for passwords, confidential information and other people’s personal data. For details of personal data processing, see https://pcp.cx/privacy.
+
+4. Links and write access
+
+Anyone with an active link can use the permissions it carries. Keep links and prompts private. Send a read-only link whenever that is enough. If you send the wrong link or suspect it has been passed on, stop sharing immediately.
+
+With “Allow write”, a link holder can make repeated changes within the authorized scope without asking you to confirm each change. Depending on the share, this can include editing notes or overwriting or clearing files. Even an automated request to a complete write address can trigger a change. Back up important data first. Check the result on your device before retrying an interrupted operation.
+
+5. AI services and other recipients
+
+The chat service you choose and other recipients can process the link and the information they receive. They may keep copies after the share ends. Check the provider’s terms and privacy settings before sending a link. AI assistants can misinterpret instructions or make mistakes.
+
+6. Availability and ending a share
+
+You can end a share at any time with “Stop sharing” or by quitting Freebotter. Access also ends when the session expires or the connection is lost. Stopping a share blocks new requests. It cannot undo completed changes or recall data already delivered.
+
+The beta has no guaranteed uptime. Maintenance, technical limits or outages may interrupt a session before the displayed end time. Keep your own copies and avoid relying on the relay for emergencies or other tasks that cannot tolerate interruptions.
+
+7. Misuse and restrictions
+
+Do not transmit unlawful content, infringe others’ rights, access data or systems without authorization, distribute malware, bypass access controls or overload the service. Automated limits can restrict excessive requests. The provider may restrict or end a connection when necessary and proportionate to address misuse, a security risk or a legal obligation.
+
+To report misuse or ask for a review of a restriction, use the email address listed at https://pcp.cx/impressum. Include the time and time zone if known. Omit access links, passwords and private content. Your right to contact an authority or a court remains unaffected.
+
+8. Liability
+
+These terms do not limit liability for intent, gross negligence or injury to life, body or health. This includes the conduct of the provider’s legal representatives and anyone assisting in the performance of the provider’s obligations. Liability under an express guarantee and mandatory statutory liability, including product liability, remain unaffected.
+
+In other cases of slight negligence, the provider is liable for damage to property or financial loss only for a breach of an essential contractual duty. This means a duty necessary for the service to work as agreed and on which you can normally rely, such as forwarding requests only to the correct share. In that case, liability is limited to the loss typical of this kind of service that was foreseeable when the agreement was made.
+
+9. Consumer rights
+
+If you are a consumer, these terms do not limit any protections that the applicable law does not allow you to waive.

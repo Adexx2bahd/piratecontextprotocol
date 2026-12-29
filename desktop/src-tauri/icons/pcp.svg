@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>PCP Desktop</title>
+  <rect x="38" y="38" width="948" height="948" rx="226" fill="#f7f5ef" stroke="#dbd9d0" stroke-width="8"/>
+  <path fill="#d6381d" d="M512 112C560 402 616 458 906 512C616 566 560 622 512 912C464 622 408 566 118 512C408 458 464 402 512 112Z"/>
+</svg>

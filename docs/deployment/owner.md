@@ -31,6 +31,7 @@ Opening **Demo Workspace** starts a separate temporary Nordlicht database on fir
 
 - **Server** shows listener uptime, request volume, active grants across all workspaces, database size and free disk space. Choose a one-hour or 24-hour chart. An empty local chart offers a test read of the quickstart.
 - **Links & Access** groups the link builder, grants and activity. Select a workspace name to switch or create a workspace.
+- **Links & Access → Free webchat** issues a temporary reader or copies context without a link. Review a proposed note, task or selected memory update there. Only an explicit confirmation applies the draft. The optional combined profile needs the same node to handle HTTP and WebSocket requests under `/pcp/chat/v1/`.
 - Use **Grants** to issue, copy or revoke access. New entry URLs stay in the current browser tab. Paste an older URL to use it again, since SQLite stores only the capability hash.
 - Open **Activity** to filter committed receipts by grant and operation. Inspect active deletion tickets on **Activity** or **Demo Workspace**.
 - Use **Developer → NBL Playground** with a batch-capable 0.5 grant to inspect a plan, run a simulation or execute it through PCP. Enable **Save programs as short URLs** on the grant for short previews and automatic chunking.

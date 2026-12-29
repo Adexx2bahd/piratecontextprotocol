@@ -5,6 +5,9 @@
 .share-files #file-list span{overflow-wrap:anywhere;flex:1}
 .share-files #file-list small{white-space:nowrap;color:var(--dim)}
 .share-files #file-list input{flex-shrink:0}
+.share-files [hidden]{display:none!important}
+.share-files #folder-option{display:flex;align-items:center;gap:8px;cursor:pointer}
+.share-files #manual-text{width:100%;min-height:120px;font:13px var(--mono)}
 .share-files .share-notice{border-left:3px solid var(--accent);padding:4px 16px}
 .share-files .share-notice p{font-size:13px;margin:6px 0;color:var(--dim);overflow-wrap:anywhere}
 .share-files #snapshot{max-height:360px;overflow:auto}

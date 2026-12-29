@@ -1,5 +1,13 @@
 # Changelog
 
+## Freebotter 0.8.4 beta
+
+- [Freebotter](desktop/README.md) shares personal memory, project files and screen views with web chats on macOS, Windows and Linux.
+- Short clipboard prompts now leave step-by-step instructions on the linked pages. Personal memory sessions allow reading and writing after confirmation. Projects support sharing individual notes and files.
+- The [user guide](docs/freebotter/README.md) covers permissions, file access, screen sharing and terminal commands. The [relay guide](docs/applications/desktop-relay.md) describes the self-hosted service.
+
+Freebotter and the PCP reference server use separate version numbers.
+
 ## 0.5.10
 
 - Start a [temporary workspace](https://pcp.cx/#demo) empty or with sample data. Copy a prompt for your chat and distinguish a link open from a saved reply.

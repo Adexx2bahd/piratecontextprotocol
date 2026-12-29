@@ -57,6 +57,20 @@ pcp-node/
 
 # Local operator secrets
 secrets/
+*.p8
+*.keychain
+*.keychain-db
+*.mobileprovision
+
+# Local release outputs and design workspaces
+*.dmg
+*.deb
+*.msi
+*.exe
+*.pkg
+*.app/
+/Freebotter-Social-Kit/
+/tmp-check/
 
 # Local usage reports and collector sockets
 .pcp-counts/
