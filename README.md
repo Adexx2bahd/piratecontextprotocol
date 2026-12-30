@@ -50,6 +50,28 @@
 
 > **Windows** — The Freebotter installer is not yet digitally signed. Microsoft Defender SmartScreen may show a warning when you run it.
 
+<details>
+  <summary align="center">
+    <picture><img src="assets/Freebotter-Demo.jpg" width="640" alt="How does ChatGPT know my plans when I’m signed out?"></picture><br>
+    <strong>Watch me demonstrate Freebotter</strong><br>
+    <sub>4 min · YouTube link and chapters</sub>
+  </summary>
+
+  <p align="center">
+    <a href="https://youtu.be/tBV5EizDzdE"><strong>▶ Watch the full demo on YouTube ↗</strong></a><br>
+    <sub>Ctrl-click or ⌘-click a video link to keep this page open.</sub>
+  </p>
+
+  | Time | Chapter on YouTube ↗ |
+  | --- | --- |
+  | 0:14 | [Find an exhibition date in Memory](https://youtu.be/tBV5EizDzdE?t=14) |
+  | 0:50 | [Look up a workshop using one keyword](https://youtu.be/tBV5EizDzdE?t=50) |
+  | 1:16 | [Save a project update and verify the receipt](https://youtu.be/tBV5EizDzdE?t=76) |
+  | 1:38 | [Find duplicate files and total a CSV in a shared folder](https://youtu.be/tBV5EizDzdE?t=98) |
+  | 2:48 | [Compare two snapshots of a changing chart](https://youtu.be/tBV5EizDzdE?t=168) |
+
+</details>
+
 <p align="center">
   <a href="https://freebotter.com/"><strong>Explore Freebotter →</strong></a> · <a href="desktop/README.md#releases">Downloads</a> · <a href="docs/freebotter/README.md">User guide</a> · <a href="desktop/README.md#build-from-source">Build from source</a> · <a href="#quickstart">PCP quickstart</a>
 </p>
@@ -69,7 +91,7 @@ The first page shows the available data and actions. Your server checks permissi
 
 ## Quickstart
 
-[Start a free 60-minute workspace](https://pcp.cx/#demo) without registration. Start empty or choose **Try with sample data**. Pick a permission level, copy the prompt into your chat and watch for a link open or a saved reply. Use test data only. You can delete the workspace early to stop both links. [Verify that an agent's first write actually happened](experiments/temporary-workspaces/README.md#verify-an-agents-first-write).
+[Start a free 60-minute workspace](https://pcp.cx/#demo) without registration. Start empty or choose **Try with sample data**. Pick a permission level, copy the prompt into your chat and watch for a link to open or a saved reply. Use test data only. You can delete the workspace early to stop both links. [Verify that an agent's first write actually happened](experiments/temporary-workspaces/README.md#verify-an-agents-first-write).
 
 To keep workspaces on your own machine, give a coding agent with terminal access this prompt.
 
